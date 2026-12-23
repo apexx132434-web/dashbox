@@ -121,9 +121,6 @@
       }
       return { main, chips };
     }
-
-    }
-
     function pickImg(e) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
@@ -134,20 +131,6 @@
     function useChip(t) { document.getElementById('userPrompt').value = t; sendMessage(); }
 
     let history = [];
-    function formatReply(raw) {
-      const parts = raw.split('FOLLOWUPS:');
-      const main = parts[0].trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-        .replace(/^###\s+(.*)$/gm, '<div class="text-base font-bold text-blue-400 mt-3 mb-1">$1</div>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-blue-300">$1</strong>')
-        .replace(/^\s*[\*\-]\s+(.*)$/gm, '<div class="ml-4 my-1">• $1</div>').replace(/\n/g, '<br>');
-      let chips = '';
-      if (parts[1]) {
-        const list = parts[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
-        chips = '<div class="flex flex-wrap gap-2 mt-3">' + list.map(c => `<button onclick="useChip('${c.replace(/'/g,"\\'")}')" class="text-xs bg-[#1e1f20] hover:bg-[#282a2c] text-blue-300 border border-white/10 px-3 py-1.5 rounded-full">${c}</button>`).join('') + '</div>';
-      }
-      return { main, chips };
-    }
-
     async function sendMessage() {
       const input = document.getElementById('userPrompt'), box = document.getElementById('chatBox'), w = document.getElementById('welcomeScreen');
       const text = input.value.trim(); if (!text && !imgData) return;
