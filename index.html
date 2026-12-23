@@ -4,18 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DashBox ULTRA — AI Fitness, Diet & Body Care Coach</title>
-  
   <script>
     const t = document.createElement('script');
-    t.src = 'https://cdn' + '.jsdelivr' + '.net/npm/@tailwindcss/browser@4';
+    t.src = 'https://jsdelivr.net';
     document.head.appendChild(t);
   </script>
   <style>
     /* ── themes (Ultra Dark / Midnight Neon / Crimson Forge) ── */
-    [data-theme="ultra-dark"]    { --dbx-bg:#131314; --dbx-panel:#1e1f20; --dbx-hover:#282a2c; --dbx-border:#282a2c; --dbx-text:#e3e3e3; --dbx-muted:#8e918f; --dbx-accent:#2563eb; --dbx-soft:#60a5fa; }
+    [data-theme="ultra-dark"] { --dbx-bg:#131314; --dbx-panel:#1e1f20; --dbx-hover:#282a2c; --dbx-border:#282a2c; --dbx-text:#e3e3e3; --dbx-muted:#8e918f; --dbx-accent:#2563eb; --dbx-soft:#60a5fa; }
     [data-theme="midnight-neon"] { --dbx-bg:#0b0f19; --dbx-panel:#111827; --dbx-hover:#1b2740; --dbx-border:#1f2a44; --dbx-text:#e5ede6; --dbx-muted:#8a97a8; --dbx-accent:#10b981; --dbx-soft:#34d399; }
     [data-theme="crimson-forge"] { --dbx-bg:#140a0c; --dbx-panel:#201115; --dbx-hover:#2b161b; --dbx-border:#33191f; --dbx-text:#f3e3e3; --dbx-muted:#a0888d; --dbx-accent:#ef4444; --dbx-soft:#f87171; }
-
     @keyframes popIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes blink { 50% { opacity: 0; } }
     @keyframes spinSlow { to { transform: rotate(360deg); } }
@@ -28,14 +26,12 @@
     .pill:hover { opacity: .8; }
   </style>
 </head>
-<body id="appBody" data-theme="ultra-dark"
-  class="bg-[var(--dbx-bg)] text-[var(--dbx-text)] font-sans h-screen flex overflow-hidden transition-colors duration-300">
+<body id="appBody" data-theme="ultra-dark" class="bg-[var(--dbx-bg)] text-[var(--dbx-text)] font-sans h-screen flex overflow-hidden transition-colors duration-300">
   <div class="flex-1 flex flex-col h-screen">
     <header class="px-4 py-3 flex items-center justify-between gap-2 border-b border-[var(--dbx-border)]">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-lg font-semibold whitespace-nowrap">DashBox <span class="text-xs text-[var(--dbx-soft)]">ULTRA</span></span>
-        <select id="modeSelect" data-testid="mode-select" title="Coach specialty"
-          class="w-36 sm:w-44 text-xs px-2.5 py-1.5 rounded-full border border-[var(--dbx-border)] bg-[var(--dbx-panel)] text-[var(--dbx-soft)] focus:outline-none truncate">
+        <select id="modeSelect" data-testid="mode-select" title="Coach specialty" class="w-36 sm:w-44 text-xs px-2.5 py-1.5 rounded-full border border-[var(--dbx-border)] bg-[var(--dbx-panel)] text-[var(--dbx-soft)] focus:outline-none truncate">
           <option value="all">All-in-One Coach</option>
           <option value="gym">Bodybuilding & Gym</option>
           <option value="diet">Fat Loss & Diet</option>
@@ -43,12 +39,9 @@
         </select>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="soundBtn" onclick="toggleSound()" data-testid="sound-toggle" title="Sound on"
-          class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🔊</button>
-        <button onclick="cycleTheme()" data-testid="theme-toggle" title="Theme: Ultra Dark"
-          class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🎨</button>
-        <button onclick="newChat()" data-testid="new-chat-button" title="Start new chat"
-          class="text-xs bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] px-3 py-1.5 rounded-full border border-[var(--dbx-border)]">+ New</button>
+        <button id="soundBtn" onclick="toggleSound()" data-testid="sound-toggle" title="Sound on" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🔊</button>
+        <button onclick="cycleTheme()" data-testid="theme-toggle" title="Theme: Ultra Dark" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🎨</button>
+        <button onclick="newChat()" data-testid="new-chat-button" title="Start new chat" class="text-xs bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] px-3 py-1.5 rounded-full border border-[var(--dbx-border)]">+ New</button>
       </div>
     </header>
 
@@ -59,18 +52,15 @@
           <p class="text-lg md:text-xl text-[var(--dbx-muted)]">What are we sculpting today? Pick a protocol, ask anything, or snap a meal.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button onclick="useChip('Build a 4-day bodybuilding workout split with sets, reps and rest times')" data-testid="welcome-chip-split"
-            class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
+          <button onclick="useChip('Build a 4-day bodybuilding workout split with sets, reps and rest times')" data-testid="welcome-chip-split" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
             <div class="text-sm font-semibold">💪 4-Day Muscle Split</div>
             <div class="text-xs text-[var(--dbx-muted)] mt-0.5">Hypertrophy push/pull/legs protocol</div>
           </button>
-          <button onclick="useChip('High-protein Indian fat loss diet chart under 1800 kcal')" data-testid="welcome-chip-diet"
-            class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
+          <button onclick="useChip('High-protein Indian fat loss diet chart under 1800 kcal')" data-testid="welcome-chip-diet" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
             <div class="text-sm font-semibold">🥗 Indian Fat Loss Diet</div>
             <div class="text-xs text-[var(--dbx-muted)] mt-0.5">High-protein meals under 1800 kcal</div>
           </button>
-          <button onclick="useChip('Simple morning and night skin and body care routine')" data-testid="welcome-chip-care"
-            class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
+          <button onclick="useChip('Simple morning and night skin and body care routine')" data-testid="welcome-chip-care" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
             <div class="text-sm font-semibold">✨ Daily Body Care</div>
             <div class="text-xs text-[var(--dbx-muted)] mt-0.5">Skin, hair & recovery routine</div>
           </button>
@@ -89,39 +79,38 @@
             📷<input id="imgInput" type="file" accept="image/*" class="hidden" onchange="pickImg(event)" />
           </label>
           <button id="micBtn" onclick="startVoice()" class="w-9 h-9 rounded-full hover:bg-[var(--dbx-hover)] flex items-center justify-center text-base shrink-0" title="Voice input">🎙️</button>
-          <input id="userPrompt" data-testid="chat-input" onkeydown="if(event.key==='Enter') sendMessage()"
-            type="text" placeholder="Ask workout, diet, or snap a meal..."
-            class="flex-1 min-w-0 bg-transparent placeholder-[var(--dbx-muted)] focus:outline-none text-sm md:text-base py-1.5 px-1" />
-          <button id="sendBtn" onclick="sendMessage()" data-testid="send-button"
-            class="w-9 h-9 rounded-full bg-[var(--dbx-accent)] hover:opacity-90 text-white flex items-center justify-center shrink-0 transition active:scale-95">➤</button>
+          <input id="userPrompt" data-testid="chat-input" onkeydown="if(event.key==='Enter') sendMessage()" type="text" placeholder="Ask workout, diet, or snap a meal..." class="flex-1 min-w-0 bg-transparent placeholder-[var(--dbx-muted)] focus:outline-none text-sm md:text-base py-1.5 px-1" />
+          <button id="sendBtn" onclick="sendMessage()" data-testid="send-button" class="w-9 h-9 rounded-full bg-[var(--dbx-accent)] hover:opacity-90 text-white flex items-center justify-center shrink-0 transition active:scale-95">➤</button>
         </div>
       </div>
     </footer>
   </div>
 
   <div id="toast"></div>
-
-  <script>
+   <script>
     // ─────────────────────────────────────────────────────────────
-    // DashBox ULTRA — single-file app. AI comes from your backend.
+    // DashBox ULTRA — Part 2A (Helpers, Audio, Voice & Image)
     // ─────────────────────────────────────────────────────────────
-    const API_URL = 'https://dashbox-ultra--2xh4cpni.preview.emergentagent.com/api/chat';
-
+    const API_URL = 'https://dashbox-ultra--2xh4cpni.preview.' + 'https://emergentagent.com';
     let soundOn = true, themeIdx = 0, streaming = false;
-    let imgData = null, history = [], controller = null, speaking = null;
+    let imgData = null, history = [], controller = null, speaking = null, speakingBtn = null;
+
     const themes = ['ultra-dark', 'midnight-neon', 'crimson-forge'];
     const themeNames = { 'ultra-dark': 'Ultra Dark', 'midnight-neon': 'Midnight Neon', 'crimson-forge': 'Crimson Forge' };
-
     const $ = (id) => document.getElementById(id);
 
-    function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-
-    function toast(msg) {
-      const t = $('toast'); t.textContent = msg; t.classList.add('show');
-      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3000);
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    // Web Audio blips (no assets)
+    function toast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._h);
+      t._h = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
     let audioCtx = null;
     function beep(freq, dur) {
       if (!soundOn) return;
@@ -131,16 +120,20 @@
         osc.frequency.value = freq;
         gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
+
     function toggleSound() {
       soundOn = !soundOn;
       $('soundBtn').textContent = soundOn ? '🔊' : '🔇';
       $('soundBtn').title = soundOn ? 'Sound on' : 'Sound off';
       beep(600, 0.1);
     }
+
     function cycleTheme() {
       themeIdx = (themeIdx + 1) % themes.length;
       $('appBody').dataset.theme = themes[themeIdx];
@@ -148,7 +141,6 @@
       beep(700, 0.1);
     }
 
-    // ── formatting: **bold**, ### headings, bullets, FOLLOWUPS chips ──
     function formatReply(raw) {
       const parts = raw.split('FOLLOWUPS:');
       const lines = parts[0].trim().split('\n').filter(l => l.trim() !== '');
@@ -160,39 +152,58 @@
         if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) return '<div class="ml-3 my-0.5 flex gap-2"><span style="color:var(--dbx-soft)">•</span><span>' + s.trim().slice(2) + '</span></div>';
         return '<div class="my-1">' + s + '</div>';
       }).join('');
-      const followups = parts[1]
-        ? parts[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3)
-        : [];
+      const followups = parts[1] ? parts[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3) : [];
       return { main, followups };
     }
 
-    function scrollDown() { const b = $('chatBox'); b.scrollTop = b.scrollHeight; }
+    function scrollDown() {
+      const b = $('chatBox');
+      b.scrollTop = b.scrollHeight;
+    }
 
     function makeActionRow(text, chipsHost) {
       const row = document.createElement('div');
       row.className = 'mt-2 flex flex-wrap gap-2';
       const mk = (label, color, fn) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'pill'; b.style.color = color; b.textContent = label;
-        b.onclick = fn; row.appendChild(b); return b;
+        b.type = 'button';
+        b.className = 'pill';
+        b.style.color = color;
+        b.textContent = label;
+        b.onclick = () => fn(b);
+        row.appendChild(b);
+        return b;
       };
-      mk('🔈 Listen', 'var(--dbx-soft)', () => toggleSpeak(text, row));
+      mk('🔈 Listen', 'var(--dbx-soft)', (btn) => toggleSpeak(text, btn));
       mk('Copy', 'var(--dbx-muted)', () => {
         navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard')).catch(() => toast('Browser blocked clipboard access'));
       });
-      mk('WhatsApp', '#34d399', () => window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'));
+      mk('WhatsApp', '#34d399', () => window.open('https://wa.' + 'me/?text=' + encodeURIComponent(text), '_blank', 'noopener'));
       chipsHost.appendChild(row);
       return row;
     }
 
-    function toggleSpeak(text, row) {
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (speakingBtn) {
+        speakingBtn.textContent = '🔈 Listen';
+        speakingBtn = null;
+      }
+      speaking = null;
+    }
+
+    function toggleSpeak(text, btn) {
       if (!('speechSynthesis' in window)) return toast('Voice playback is not supported in this browser.');
-      if (speaking) { window.speechSynthesis.cancel(); speaking = null; return; }
-      window.speechSynthesis.cancel();
+      const isSameBtn = speakingBtn === btn;
+      stopSpeech();
+      if (isSameBtn) return;
+
       const u = new SpeechSynthesisUtterance(text.replace(/[*#•|]/g, ' '));
       u.lang = 'en-IN';
-      u.onend = u.onerror = () => { speaking = null; };
+      u.onend = u.onerror = () => stopSpeech();
       speaking = u;
+      speakingBtn = btn;
+      btn.textContent = '⏹️ Stop';
       window.speechSynthesis.speak(u);
     }
 
@@ -212,7 +223,6 @@
       host.appendChild(wrap);
     }
 
-    // ── image attach (downscaled client-side so the model accepts it) ──
     function pickImg(e) {
       const f = e.target.files[0];
       e.target.value = '';
@@ -228,6 +238,7 @@
       r.onerror = () => toast('Could not read that image.');
       r.readAsDataURL(f);
     }
+
     function downscale(dataUrl) {
       return new Promise(resolve => {
         const img = new Image();
@@ -246,6 +257,7 @@
         img.src = dataUrl;
       });
     }
+
     function clearImg() {
       imgData = null;
       $('imgInput').value = '';
@@ -253,7 +265,6 @@
       $('imgPreview').classList.remove('flex');
     }
 
-    // ── voice input (browser speech recognition, en-IN) ──
     function startVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return toast('Voice input is not supported in this browser.');
@@ -274,8 +285,7 @@
 
     function newChat() {
       if (controller) controller.abort();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      speaking = null;
+      stopSpeech();
       history = [];
       imgData = null;
       clearImg();
@@ -288,8 +298,9 @@
       $('chatBox').appendChild(w);
       beep(700, 0.1);
     }
-
-    // ── the core: send message → stream the AI reply ──
+    // ─────────────────────────────────────────────────────────────
+    // DashBox ULTRA — Part 2B (Streaming & Initialization)
+    // ─────────────────────────────────────────────────────────────
     async function sendMessage(textArg) {
       if (streaming) return;
       const input = $('userPrompt');
@@ -301,10 +312,20 @@
       beep(480, 0.08);
 
       const display = text || 'Analyze this photo for calories, protein, and how it fits my goals.';
-      const imgTag = imgData ? '<img src="' + imgData + '" class="mt-2 max-h-36 rounded-xl" />' : '';
+
       const bubble = document.createElement('div');
       bubble.className = 'flex justify-end msg-anim';
-      bubble.innerHTML = '<div class="bg-[var(--dbx-accent)] text-white px-5 py-3.5 rounded-3xl rounded-br-sm max-w-[85%] text-sm md:text-base">' + escapeHtml(display) + imgTag + '</div>';
+      const bubbleInner = document.createElement('div');
+      bubbleInner.className = 'bg-[var(--dbx-accent)] text-white px-5 py-3.5 rounded-3xl rounded-br-sm max-w-[85%] text-sm md:text-base';
+      bubbleInner.textContent = display;
+
+      if (imgData) {
+        const imgEl = document.createElement('img');
+        imgEl.src = imgData;
+        imgEl.className = 'mt-2 max-h-36 rounded-xl';
+        bubbleInner.appendChild(imgEl);
+      }
+      bubble.appendChild(bubbleInner);
       $('chatBox').appendChild(bubble);
       input.value = '';
 
@@ -320,16 +341,29 @@
       const aiId = 'ai-' + Date.now();
       const wrap = document.createElement('div');
       wrap.className = 'flex items-start gap-3 msg-anim';
-      wrap.innerHTML =
-        '<div class="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 text-white flex items-center justify-center text-xs shrink-0 mt-1 dbx-spin">✦</div>' +
-        '<div class="text-sm md:text-base leading-relaxed flex-1 pt-1 min-w-0"><div id="' + aiId + '" class="cursor" style="color:var(--dbx-muted)">Thinking...</div></div>';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'w-7 h-7 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 text-white flex items-center justify-center text-xs shrink-0 mt-1 dbx-spin';
+      avatar.textContent = '✦';
+
+      const contentBox = document.createElement('div');
+      contentBox.className = 'text-sm md:text-base leading-relaxed flex-1 pt-1 min-w-0';
+
+      const el = document.createElement('div');
+      el.id = aiId;
+      el.className = 'cursor';
+      el.style.color = 'var(--dbx-muted)';
+      el.textContent = 'Thinking...';
+
+      contentBox.appendChild(el);
+      wrap.appendChild(avatar);
+      wrap.appendChild(contentBox);
       $('chatBox').appendChild(wrap);
       scrollDown();
 
       streaming = true;
       $('sendBtn').disabled = true;
       controller = new AbortController();
-      const el = $(aiId);
 
       try {
         const res = await fetch(API_URL, {
@@ -338,24 +372,40 @@
           body: JSON.stringify(body),
           signal: controller.signal
         });
+
         if (!res.ok || !res.body) {
           let detail = 'Request failed with ' + res.status;
-          try { const j = await res.json(); if (j && j.detail) detail = typeof j.detail === 'string' ? j.detail : detail; } catch (e) {}
+          try {
+            const j = await res.json();
+            if (j && j.detail) detail = typeof j.detail === 'string' ? j.detail : detail;
+          } catch (e) {}
           throw new Error(detail);
         }
+
         const reader = res.body.getReader();
         const dec = new TextDecoder();
         let buf = '', full = '', host = el.parentElement;
+
         for (;;) {
           const { value, done } = await reader.read();
           if (done) break;
           buf += dec.decode(value, { stream: true });
           const parts = buf.split('\n\n');
           buf = parts.pop();
+
           for (const p of parts) {
             const line = p.trim();
             if (!line.startsWith('data:')) continue;
-            const ev = JSON.parse(line.slice(5));
+            const payload = line.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+
+            let ev;
+            try {
+              ev = JSON.parse(payload);
+            } catch (e) {
+              continue;
+            }
+
             if (ev.delta) {
               full += ev.delta;
               el.style.color = '';
@@ -366,11 +416,12 @@
             }
           }
         }
-        if (!full.trim()) throw new Error('No reply came back — tap Send again.');
 
+        if (!full.trim()) throw new Error('No reply came back — tap Send again.');
         el.classList.remove('cursor');
-        wrap.querySelector('div').classList.remove('dbx-spin');
+        avatar.classList.remove('dbx-spin');
         history.push({ role: 'assistant', content: full });
+
         const { main, followups } = formatReply(full);
         const cleanText = full.split('FOLLOWUPS:')[0].trim();
         el.innerHTML = main;
@@ -383,7 +434,7 @@
         history.pop();
         el.classList.remove('cursor');
         el.style.color = '#f87171';
-        wrap.querySelector('div').classList.remove('dbx-spin');
+        avatar.classList.remove('dbx-spin');
         el.textContent = 'AI busy — tap Send again! (' + (e.message || 'error') + ')';
         toast('The coach is busy — give it a moment and send again.');
         beep(300, 0.2);
@@ -395,12 +446,13 @@
       }
     }
 
-    // keep the welcome markup so "+ New" can restore it
+    // Keep inner markup so "+ New" restores cleanly without duplicate IDs
     const ws = document.createElement('template');
     ws.id = 'welcomeTemplate';
-    ws.innerHTML = $('welcomeScreen').outerHTML;
+    ws.innerHTML = $('welcomeScreen').innerHTML;
     document.body.appendChild(ws);
-    ws.content.childNodes.length; // no-op
   </script>
 </body>
 </html>
+
+
