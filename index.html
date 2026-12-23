@@ -104,20 +104,24 @@
       rec.onerror = rec.onend = () => { btn.textContent = '🎙️'; };
       rec.start();
     }
-            function formatReply(raw) {
+    function formatReply(raw) {
       const parts = raw.split('FOLLOWUPS:');
+      const lines = parts[0].trim().split('\n').filter(l => l.trim() !== '');
+      const main = lines.map(line => {
+        let s = line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        s = s.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-blue-300">$1</strong>');
+        if (s.startsWith('### ')) return '<div class="text-base font-bold text-blue-400 mt-2 mb-1">' + s.slice(4) + '</div>';
+        if (s.trim().startsWith('* ') || s.trim().startsWith('- ')) return '<div class="ml-3 my-0.5">• ' + s.trim().slice(2) + '</div>';
+        return '<div class="my-1">' + s + '</div>';
+      }).join('');
 
-      const main = parts[0].trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-        .replace(/\n{2,}/g, '\n')
-        .replace(/^###\s+(.*)$/gm, '<div class="text-base font-bold text-blue-400 mt-2 mb-1">$1</div>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-blue-300">$1</strong>')
-        .replace(/^\s*[\*\-]\s+(.*)$/gm, '<div class="ml-3 my-0.5">• $1</div>')
-        .replace(/<\/div>\n/g, '</div>')
-        .replace(/\n/g, '<br>');
       let chips = '';
       if (parts[1]) {
         const list = parts[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
-        chips = '<div class="flex flex-wrap gap-2 mt-3">' + list.map(c => `<button onclick="useChip('${c.replace(/'/g,"\\'")}')" class="text-xs bg-[#1e1f20] hover:bg-[#282a2c] text-blue-300 border border-white/10 px-3 py-1.5 rounded-full">${c}</button>`).join('') + '</div>';
+        chips = '<div class="flex flex-wrap gap-2 mt-3">' + list.map(c => {
+          const safe = c.replace(/'/g, '');
+          return '<button onclick="useChip(\'' + safe + '\')" class="text-xs bg-[#1e1f20] hover:bg-[#282a2c] text-blue-300 border border-white/10 px-3 py-1.5 rounded-full">' + safe + '</button>';
+        }).join('') + '</div>';
       }
       return { main, chips };
     }
