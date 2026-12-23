@@ -139,14 +139,40 @@
     }
 
     function sendDemoMessage() {
+          async function sendDemoMessage() {
       const input = document.getElementById('userPrompt');
       const chatBox = document.getElementById('chatBox');
-      if (!input.value.trim()) return;
-      chatBox.innerHTML += `<div class="bg-emerald-600 p-3 rounded-lg max-w-md ml-auto">${input.value}</div>`;
-      chatBox.innerHTML += `<div class="bg-slate-700 p-3 rounded-lg max-w-md">UI Preview: Next, we will connect your free Gemini or Groq API key here to give real AI answers!</div>`;
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      chatBox.innerHTML += `<div class="bg-emerald-600 p-3 rounded-lg max-w-md ml-auto">${userText}</div>`;
       input.value = '';
+      
+      const loadingId = 'loading-' + Date.now();
+      chatBox.innerHTML += `<div id="${loadingId}" class="bg-slate-700 p-3 rounded-lg max-w-md text-slate-300">Thinking...</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const systemPrompt = "You are DashBox Super AI, an expert health educator, fitness coach, and nutritionist. Give clear, safe, practical advice on weight loss, bodybuilding, body care, and general health symptoms. Keep answers concise and remind users to consult a doctor for medical diagnoses.";
+        
+        const response = await fetch('https://pollinations.ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userText }
+            ],
+            model: 'openai'
+          })
+        });
+
+        const aiReply = await response.text();
+        document.getElementById(loadingId).innerHTML = aiReply.replace(/\n/g, '<br>');
+      } catch (error) {
+        document.getElementById(loadingId).textContent = "Network error. Please try again in a moment.";
+      }
       chatBox.scrollTop = chatBox.scrollHeight;
     }
-  </script>
-</body>
+
 </html>
