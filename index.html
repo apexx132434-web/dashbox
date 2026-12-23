@@ -141,7 +141,7 @@
       resultBox.classList.remove('hidden');
     }
 
-        async function sendDemoMessage() {
+           async function sendDemoMessage() {
       const input = document.getElementById('userPrompt');
       const chatBox = document.getElementById('chatBox');
       const userText = input.value.trim();
@@ -154,28 +154,25 @@
       chatBox.innerHTML += `<div id="${loadingId}" class="bg-slate-700 p-3 rounded-lg max-w-md text-slate-300">Thinking...</div>`;
       chatBox.scrollTop = chatBox.scrollHeight;
 
-      try {
-        const systemPrompt = "You are DashBox Super AI, an expert health educator, fitness coach, and nutritionist. Give clear, safe, practical advice on weight loss, bodybuilding, body care, and general health symptoms. Keep answers concise and remind users to consult a doctor for medical diagnoses.";
-        
-        const response = await fetch('https://text.pollinations.ai', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            messages: [
-              { role: 'system', content: systemPrompt },
-              { role: 'user', content: userText }
-            ],
-            model: 'openai'
-          })
-        });
+      const prompt = `You are DashBox Super AI, an expert health educator, fitness coach, and nutritionist. Give clear, safe, practical advice on weight loss, bodybuilding, body care, and general health symptoms. Keep answers concise and remind users to consult a doctor for medical diagnoses.\n\nUser: ${userText}`;
+      const models = ['gpt-4o-mini', 'gemini-2.0-flash', 'claude-3-5-sonnet'];
+      let success = false;
 
-        const aiReply = await response.text();
-        document.getElementById(loadingId).innerHTML = aiReply.replace(/\n/g, '<br>');
-      } catch (error) {
-        document.getElementById(loadingId).textContent = "Network error. Please try again in a moment.";
+      for (const modelName of models) {
+        try {
+          const response = await puter.ai.chat(prompt, { model: modelName });
+          const aiReply = response?.message?.content || response.toString();
+          document.getElementById(loadingId).innerHTML = aiReply.replace(/\n/g, '<br>');
+          success = true;
+          break;
+        } catch (err) {
+          console.warn(modelName + ' failed, trying next model...', err);
+        }
+      }
+
+      if (!success) {
+        document.getElementById(loadingId).innerHTML = "AI is busy right now. Please refresh the page and try again!";
       }
       chatBox.scrollTop = chatBox.scrollHeight;
     }
   </script>
-</body>
-</html>
