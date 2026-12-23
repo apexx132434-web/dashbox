@@ -104,8 +104,9 @@
       rec.onerror = rec.onend = () => { btn.textContent = '🎙️'; };
       rec.start();
     }
-        function formatReply(raw) {
+            function formatReply(raw) {
       const parts = raw.split('FOLLOWUPS:');
+
       const main = parts[0].trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
         .replace(/\n{2,}/g, '\n')
         .replace(/^###\s+(.*)$/gm, '<div class="text-base font-bold text-blue-400 mt-2 mb-1">$1</div>')
@@ -113,6 +114,13 @@
         .replace(/^\s*[\*\-]\s+(.*)$/gm, '<div class="ml-3 my-0.5">• $1</div>')
         .replace(/<\/div>\n/g, '</div>')
         .replace(/\n/g, '<br>');
+      let chips = '';
+      if (parts[1]) {
+        const list = parts[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
+        chips = '<div class="flex flex-wrap gap-2 mt-3">' + list.map(c => `<button onclick="useChip('${c.replace(/'/g,"\\'")}')" class="text-xs bg-[#1e1f20] hover:bg-[#282a2c] text-blue-300 border border-white/10 px-3 py-1.5 rounded-full">${c}</button>`).join('') + '</div>';
+      }
+      return { main, chips };
+    }
 
     }
 
