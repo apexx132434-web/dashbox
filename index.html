@@ -104,10 +104,16 @@
       rec.onerror = rec.onend = () => { btn.textContent = '🎙️'; };
       rec.start();
     }
-    function speakText(txt) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(txt.replace(/[#*•]/g, ''));
-      u.rate = 1.05; window.speechSynthesis.speak(u);
+        function formatReply(raw) {
+      const parts = raw.split('FOLLOWUPS:');
+      const main = parts[0].trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        .replace(/\n{2,}/g, '\n')
+        .replace(/^###\s+(.*)$/gm, '<div class="text-base font-bold text-blue-400 mt-2 mb-1">$1</div>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-blue-300">$1</strong>')
+        .replace(/^\s*[\*\-]\s+(.*)$/gm, '<div class="ml-3 my-0.5">• $1</div>')
+        .replace(/<\/div>\n/g, '</div>')
+        .replace(/\n/g, '<br>');
+
     }
 
     function pickImg(e) {
