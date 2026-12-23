@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DashBox AI Pro</title>
-  <script>const t=document.createElement('script');t.src='https://cdn'+'.jsdelivr'+'.net/npm/@tailwindcss/browser@4';document.head.appendChild(t);</script>
-  <script>const s=document.createElement('script');s.src='https://js'+'.puter'+'.com/v2/';document.head.appendChild(s);</script>
+  <script>
+    const t = document.createElement('script');
+    t.src = 'https://cdn' + '.jsdelivr' + '.net/npm/@tailwindcss/browser@4';
+    document.head.appendChild(t);
+    const s = document.createElement('script');
+    s.src = 'https://js' + '.puter' + '.com/v2/';
+    document.head.appendChild(s);
+  </script>
   <style>
     @keyframes popIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .msg-anim { animation: popIn 0.25s ease-out forwards; }
@@ -26,9 +32,9 @@
         </select>
       </div>
       <div class="flex items-center gap-1.5">
-        <button id="soundBtn" onclick="toggleSound()" class="p-2 rounded-full bg-[#1e1f20] hover:bg-[#282a2c] text-xs" title="Toggle Sound">🔊</button>
-        <button onclick="cycleTheme()" class="p-2 rounded-full bg-[#1e1f20] hover:bg-[#282a2c] text-xs" title="Switch Theme">🎨</button>
-        <button onclick="location.reload()" class="text-xs bg-[#1e1f20] hover:bg-[#282a2c] px-3 py-1.5 rounded-full border border-white/10">+ New</button>
+        <button id="soundBtn" onclick="toggleSound()" class="p-2 rounded-full bg-[#1e1f20] hover:bg-[#282a2c] text-xs text-white" title="Toggle Sound">🔊</button>
+        <button onclick="cycleTheme()" class="p-2 rounded-full bg-[#1e1f20] hover:bg-[#282a2c] text-xs text-white" title="Switch Theme">🎨</button>
+        <button onclick="location.reload()" class="text-xs bg-[#1e1f20] hover:bg-[#282a2c] px-3 py-1.5 rounded-full border border-white/10 text-white">+ New</button>
       </div>
     </header>
 
@@ -36,44 +42,43 @@
       <div id="welcomeScreen" class="py-8 space-y-5 msg-anim">
         <h1 class="text-3xl md:text-5xl font-semibold bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">Hello, Athlete</h1>
         <p class="text-lg md:text-2xl text-[#8e918f]">Speak, snap a meal photo, or pick a mode to start.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-white">
           <button onclick="useChip('Build a 4-day bodybuilding workout split with sets and reps')" class="bg-[#1e1f20] hover:bg-[#282a2c] p-4 rounded-2xl text-left border border-white/5 transition">💪 4-Day Muscle Split</button>
           <button onclick="useChip('High-protein Indian fat loss diet chart under 1800 kcal')" class="bg-[#1e1f20] hover:bg-[#282a2c] p-4 rounded-2xl text-left border border-white/5 transition">🥗 Indian Fat Loss Diet</button>
           <button onclick="useChip('Simple morning and night skin and body care routine')" class="bg-[#1e1f20] hover:bg-[#282a2c] p-4 rounded-2xl text-left border border-white/5 transition">✨ Daily Body Care</button>
         </div>
       </div>
     </main>
-
     <footer class="px-4 pb-4 pt-2">
       <div class="max-w-3xl mx-auto">
         <div id="imgPreview" class="hidden mb-2 flex items-center gap-2 bg-[#1e1f20] px-3 py-1 rounded-full text-xs text-blue-300 w-fit border border-white/10">
           <span id="imgName">Photo ready</span>
           <button onclick="clearImg()" class="text-red-400 font-bold ml-1">✕</button>
         </div>
-        <div class="bg-[#1e1f20] rounded-3xl px-3 py-2 border border-white/10 flex items-center gap-1.5 shadow-lg">
+        <div class="bg-[#1e1f20] text-white rounded-3xl px-3 py-2 border border-white/10 flex items-center gap-1.5 shadow-lg">
           <label class="cursor-pointer w-9 h-9 rounded-full hover:bg-[#333537] flex items-center justify-center text-base shrink-0" title="Camera or Gallery">
             📷<input id="imgInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="pickImg(event)" />
           </label>
           <button id="micBtn" onclick="startVoice()" class="w-9 h-9 rounded-full hover:bg-[#333537] flex items-center justify-center text-base shrink-0" title="Voice Input">🎙️</button>
-          <input id="userPrompt" onkeydown="if(event.key==='Enter') sendMessage()" type="text" placeholder="Ask, speak, or snap a meal..." class="flex-1 bg-transparent placeholder-[#8e918f] focus:outline-none text-sm md:text-base py-1.5 px-1" />
+          <input id="userPrompt" onkeydown="if(event.key==='Enter') sendMessage()" type="text" placeholder="Ask, speak, or snap a meal..." class="flex-1 bg-transparent placeholder-[#8e918f] focus:outline-none text-sm md:text-base py-1.5 px-1 text-white" />
           <button onclick="sendMessage()" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shrink-0 transition">➤</button>
         </div>
       </div>
     </footer>
   </div>
+
   <script>
-    let soundOn = true, themeIdx = 0, imgData = null;
+    let soundOn = true;
+    let themeIdx = 0;
+    let imgData = null;
+    let history = [];
+
     const themes = [
       { bg: 'bg-[#131314]', text: 'text-[#e3e3e3]' },
       { bg: 'bg-[#071917]', text: 'text-emerald-50' },
-      { bg: 'bg-slate-50', text: 'text-slate-900' }
-          const F = ' Talk super frankly like an energetic gym bro and best friend. No boring textbook talk, keep it real!';
-    const modes = {
-      all: 'You are DashBox ULTRA, a frank fitness, diet, body care & health coach.' + F,
-      gym: 'You are DashBox Gym Bro. Give straight-up bodybuilding splits, sets x reps & rest times.' + F,
-      diet: 'You are DashBox Diet Buddy. Give practical Indian & global meal plans with calories & protein.' + F,
-      care: 'You are DashBox Body Care Bro. Give simple daily skin, hair & recovery routines.' + F
-    };
+      { bg: 'bg-slate-200', text: 'text-slate-900' }
+    ];
+
     const F = ' Talk super frankly like an energetic gym bro and best friend. No boring textbook talk, keep it real!';
     const modes = {
       all: 'You are DashBox ULTRA, a frank fitness, diet, body care & health coach.' + F,
@@ -82,20 +87,40 @@
       care: 'You are DashBox Body Care Bro. Give simple daily skin, hair & recovery routines.' + F
     };
 
-    };
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
 
     function playBeep(freq, dur) {
       if (!soundOn) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.frequency.value = freq; gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
       } catch (e) {}
     }
-    function toggleSound() { soundOn = !soundOn; document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇'; playBeep(600, 0.1); }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+      playBeep(600, 0.1);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return alert('Voice playback is not supported in this browser.');
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/[*#•]/g, '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'en-IN';
+      window.speechSynthesis.speak(utterance);
+    }
+
     function cycleTheme() {
       const b = document.getElementById('appBody');
       b.classList.remove(themes[themeIdx].bg, themes[themeIdx].text);
@@ -107,9 +132,16 @@
     function startVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return alert('Voice input is not supported in this browser.');
-      const rec = new SR(); rec.lang = 'en-IN';
-      const btn = document.getElementById('micBtn'); btn.textContent = '🔴'; playBeep(520, 0.12);
-      rec.onresult = e => { document.getElementById('userPrompt').value = e.results[0][0].transcript; btn.textContent = '🎙️'; sendMessage(); };
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      const btn = document.getElementById('micBtn');
+      btn.textContent = '🔴';
+      playBeep(520, 0.12);
+      rec.onresult = e => {
+        document.getElementById('userPrompt').value = e.results[0][0].transcript;
+        btn.textContent = '🎙️';
+        sendMessage();
+      };
       rec.onerror = rec.onend = () => { btn.textContent = '🎙️'; };
       rec.start();
     }
@@ -117,8 +149,8 @@
       const parts = raw.split('FOLLOWUPS:');
       const lines = parts[0].trim().split('\n').filter(l => l.trim() !== '');
       const main = lines.map(line => {
-        let s = line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-        s = s.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-blue-300">$1</strong>');
+        let s = escapeHtml(line);
+        s = s.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-blue-400">$1</strong>');
         if (s.startsWith('### ')) return '<div class="text-base font-bold text-blue-400 mt-2 mb-1">' + s.slice(4) + '</div>';
         if (s.trim().startsWith('* ') || s.trim().startsWith('- ')) return '<div class="ml-3 my-0.5">• ' + s.trim().slice(2) + '</div>';
         return '<div class="my-1">' + s + '</div>';
@@ -128,37 +160,69 @@
       if (parts[1]) {
         const list = parts[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3);
         chips = '<div class="flex flex-wrap gap-2 mt-3">' + list.map(c => {
-          const safe = c.replace(/'/g, '');
+          const safe = escapeHtml(c).replace(/'/g, '');
           return '<button onclick="useChip(\'' + safe + '\')" class="text-xs bg-[#1e1f20] hover:bg-[#282a2c] text-blue-300 border border-white/10 px-3 py-1.5 rounded-full">' + safe + '</button>';
         }).join('') + '</div>';
       }
       return { main, chips };
     }
+
     function pickImg(e) {
-      const f = e.target.files[0]; if (!f) return;
+      const f = e.target.files[0];
+      if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { imgData = ev.target.result; document.getElementById('imgName').textContent = '📷 ' + f.name; document.getElementById('imgPreview').classList.remove('hidden'); };
+      r.onload = ev => {
+        imgData = ev.target.result;
+        document.getElementById('imgName').textContent = '📷 ' + f.name;
+        document.getElementById('imgPreview').classList.remove('hidden');
+      };
       r.readAsDataURL(f);
     }
-    function clearImg() { imgData = null; document.getElementById('imgInput').value = ''; document.getElementById('imgPreview').classList.add('hidden'); }
-    function useChip(t) { document.getElementById('userPrompt').value = t; sendMessage(); }
 
-    let history = [];
+    function clearImg() {
+      imgData = null;
+      document.getElementById('imgInput').value = '';
+      document.getElementById('imgPreview').classList.add('hidden');
+    }
+
+    function useChip(t) {
+      document.getElementById('userPrompt').value = t;
+      sendMessage();
+    }
+
     async function sendMessage() {
-      const input = document.getElementById('userPrompt'), box = document.getElementById('chatBox'), w = document.getElementById('welcomeScreen');
-      const text = input.value.trim(); if (!text && !imgData) return;
+      const input = document.getElementById('userPrompt');
+      const box = document.getElementById('chatBox');
+      const w = document.getElementById('welcomeScreen');
+      const text = input.value.trim();
+
+      if (!text && !imgData) return;
       if (w) w.remove();
       playBeep(480, 0.08);
 
       const display = text || 'Analyze this photo for calories, protein, or fitness guidance.';
-      box.innerHTML += `<div class="flex justify-end msg-anim"><div class="bg-[#282a2c] text-white px-4 py-3 rounded-3xl rounded-br-sm max-w-[82%] text-sm md:text-base">${display}${imgData ? `<img src="${imgData}" class="mt-2 max-h-36 rounded-xl"/>` : ''}</div></div>`;
+      const imgTag = imgData ? `<img src="${imgData}" class="mt-2 max-h-36 rounded-xl"/>` : '';
+      box.innerHTML += `<div class="flex justify-end msg-anim"><div class="bg-[#282a2c] text-white px-4 py-3 rounded-3xl rounded-br-sm max-w-[82%] text-sm md:text-base">${escapeHtml(display)}${imgTag}</div></div>`;
       input.value = '';
 
       const sys = modes[document.getElementById('modeSelect').value] + ' Format with **bold** and bullets. For symptoms advise seeing a doctor. End every reply with "FOLLOWUPS:" + 3 short follow-ups separated by "|".';
-      if (history.length === 0) history.push({ role: 'system', content: sys }); else history[0].content = sys;
+      if (history.length === 0) {
+        history.push({ role: 'system', content: sys });
+      } else {
+        history[0].content = sys;
+      }
 
-      if (imgData) history.push({ role: 'user', content: [{ type: 'text', text: display }, { type: 'image_url', image_url: { url: imgData } }] });
-      else history.push({ role: 'user', content: display });
+      if (imgData) {
+        history.push({
+          role: 'user',
+          content: [
+            { type: 'text', text: display },
+            { type: 'image_url', image_url: { url: imgData } }
+          ]
+        });
+      } else {
+        history.push({ role: 'user', content: display });
+      }
       clearImg();
 
       const id = 'ai-' + Date.now();
@@ -167,15 +231,22 @@
 
       const models = ['gpt-4o-mini', 'gemini-2.0-flash', 'claude-3-5-sonnet'];
       let ok = false;
+
       for (const m of models) {
         try {
           const stream = await puter.ai.chat(history, { model: m, stream: true });
           const el = document.getElementById(id);
           el.previousElementSibling.classList.remove('animate-spin');
           let full = '';
+
           for await (const part of stream) {
-            if (part?.text) { full += part.text; el.innerHTML = formatReply(full).main; box.scrollTop = box.scrollHeight; }
+            if (part?.text) {
+              full += part.text;
+              el.innerHTML = formatReply(full).main;
+              box.scrollTop = box.scrollHeight;
+            }
           }
+
           if (full) {
             el.classList.remove('cursor');
             history.push({ role: 'assistant', content: full });
@@ -183,11 +254,20 @@
             const clean = JSON.stringify(full.split('FOLLOWUPS:')[0].trim());
             const wa = 'https://wa' + '.me/?text=';
             el.innerHTML = `${main}${chips}<div class="mt-2 flex gap-2"><button onclick='speakText(${clean})' class="text-[11px] bg-[#1e1f20] text-blue-300 px-2.5 py-1 rounded-full">🔈 Listen</button><button onclick='navigator.clipboard.writeText(${clean});this.textContent="Copied!"' class="text-[11px] bg-[#1e1f20] text-slate-300 px-2.5 py-1 rounded-full">Copy</button><button onclick='window.open("${wa}"+encodeURIComponent(${clean}),"_blank")' class="text-[11px] bg-[#1e1f20] text-emerald-400 px-2.5 py-1 rounded-full">WhatsApp</button></div>`;
-            playBeep(820, 0.14); ok = true; break;
+            playBeep(820, 0.14);
+            ok = true;
+            break;
           }
         } catch (e) {}
       }
-      if (!ok) { history.pop(); const el = document.getElementById(id); el.classList.remove('cursor'); el.textContent = 'AI busy—tap Send again!'; }
+
+      if (!ok) {
+        history.pop();
+        const el = document.getElementById(id);
+        el.previousElementSibling.classList.remove('animate-spin');
+        el.classList.remove('cursor');
+        el.textContent = 'AI busy—tap Send again!';
+      }
       box.scrollTop = box.scrollHeight;
     }
   </script>
