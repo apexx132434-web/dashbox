@@ -1,178 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DashBox Health & Super AI</title>
+  <title>DashBox AI</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-<script>const s=document.createElement('script');s.src='https://js'+'.puter'+'.com/v2/';document.head.appendChild(s);</script>
+  <script>const s=document.createElement('script');s.src='https://js'+'.puter'+'.com/v2/';document.head.appendChild(s);</script>
+</head>
+<body class="bg-[#131314] text-[#e3e3e3] font-sans h-screen flex overflow-hidden selection:bg-blue-500/30">
 
+  <!-- Collapsible Left Sidebar (Just like Gemini) -->
+  <aside id="sidebar" class="bg-[#1e1f20] w-64 shrink-0 flex flex-col justify-between p-3 transition-all duration-300 hidden md:flex border-r border-white/5">
+    <div>
+      <button onclick="toggleSidebar()" class="p-2.5 rounded-full hover:bg-[#282a2c] text-[#c4c7c5] mb-4">
+        ☰
+      </button>
+      <button onclick="startNewChat()" class="w-full flex items-center gap-3 bg-[#1a1a1c] hover:bg-[#282a2c] text-sm text-[#e3e3e3] px-4 py-3 rounded-full border border-white/10 transition">
+        <span class="text-lg leading-none">+</span>
+        <span>New chat</span>
+      </button>
 
-
-
-  <!-- Navbar -->
-  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="#" class="text-2xl font-extrabold text-emerald-600">DashBox<span class="text-slate-800">AI</span></a>
-      <div class="hidden md:flex space-x-6 font-medium text-sm">
-        <a href="#weight-loss" class="hover:text-emerald-600">Weight Loss</a>
-        <a href="#bodybuilding" class="hover:text-emerald-600">Bodybuilding</a>
-        <a href="#body-care" class="hover:text-emerald-600">Body Care</a>
-        <a href="#calculator" class="hover:text-emerald-600">Calculators</a>
-      </div>
-      <a href="#ai-assistant" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
-        Ask Super AI
-      </a>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <header class="max-w-6xl mx-auto px-4 py-16 text-center">
-    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-      All-in-One Wellness & AI Platform
-    </span>
-    <h1 class="mt-4 text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
-      Your Personal <span class="text-emerald-600">Health, Fitness & AI</span> Coach
-    </h1>
-    <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">
-      Science-backed weight loss plans, muscle-building workouts, daily body care guides, and instant AI symptom & wellness guidance.
-    </p>
-    <div class="mt-8 flex justify-center gap-4">
-      <a href="#ai-assistant" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-semibold shadow">
-        Try AI Health Check
-      </a>
-      <a href="#calculator" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-6 py-3 rounded-xl font-semibold">
-        Calorie Calculator
-      </a>
-    </div>
-  </header>
-
-  <!-- Medical Disclaimer -->
-  <div class="max-w-5xl mx-auto px-4 mb-12">
-    <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg text-sm text-amber-900">
-      <strong>Health Disclaimer:</strong> DashBox provides educational fitness, nutrition, and general health information. Always consult a qualified doctor before starting a new diet or diagnosing medical conditions.
-    </div>
-  </div>
-
-  <!-- 3 Core Pillars -->
-  <section class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-    <div id="weight-loss" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-      <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">🔥</div>
-      <h2 class="text-xl font-bold mb-2">Weight Loss</h2>
-      <p class="text-slate-600 text-sm mb-4">Sustainable calorie deficits, high-protein Indian & global meal ideas, and fat-loss habits without starving.</p>
-      <span class="text-emerald-600 font-semibold text-sm">Explore Fat Loss Plans →</span>
-    </div>
-
-    <div id="bodybuilding" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-      <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">💪</div>
-      <h2 class="text-xl font-bold mb-2">Bodybuilding</h2>
-      <p class="text-slate-600 text-sm mb-4">Push/Pull/Legs splits, progressive overload tracking, and hypertrophy nutrition to pack on lean muscle.</p>
-      <span class="text-teal-600 font-semibold text-sm">View Workout Splits →</span>
-    </div>
-
-    <div id="body-care" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-      <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">✨</div>
-      <h2 class="text-xl font-bold mb-2">Body Care & Recovery</h2>
-      <p class="text-slate-600 text-sm mb-4">Skin health, hydration tracking, sleep optimization, and injury-prevention stretching routines.</p>
-      <span class="text-cyan-600 font-semibold text-sm">Daily Care Routines →</span>
-    </div>
-  </section>
-
-  <!-- Interactive Calorie & Protein Calculator -->
-  <section id="calculator" class="max-w-4xl mx-auto px-4 py-12">
-    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
-      <h2 class="text-2xl font-bold mb-2">Quick Daily Calorie & Protein Estimator</h2>
-      <p class="text-slate-500 text-sm mb-6">Enter your current weight to estimate daily targets.</p>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <input id="weightInput" type="number" placeholder="Weight in kg (e.g., 70)" class="border border-slate-300 rounded-xl p-3 focus:outline-none focus:border-emerald-500" />
-        <select id="goalInput" class="border border-slate-300 rounded-xl p-3 focus:outline-none focus:border-emerald-500">
-          <option value="loss">Weight Loss</option>
-          <option value="maintain">Maintain Weight</option>
-          <option value="gain">Bodybuilding / Muscle Gain</option>
-        </select>
-        <button onclick="calculateTargets()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl p-3 transition">
-          Calculate Targets
-        </button>
-      </div>
-      <div id="calcResult" class="mt-4 hidden bg-emerald-50 text-emerald-900 p-4 rounded-xl font-medium"></div>
-    </div>
-  </section>
-
-  <!-- Super AI Health Assistant Section -->
-  <section id="ai-assistant" class="max-w-4xl mx-auto px-4 py-12">
-    <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-lg">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-2xl font-bold">🤖 Super AI Health & Fitness Assistant</h2>
-        <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">Ready to Connect API</span>
-      </div>
-      <div id="chatBox" class="bg-slate-800 h-64 rounded-xl p-4 overflow-y-auto space-y-3 text-sm mb-4">
-        <div class="bg-slate-700 p-3 rounded-lg max-w-md">
-          Hello! Ask me about symptoms, workout routines, weight loss meals, or body care.
+      <div class="mt-6 px-3">
+        <p class="text-xs font-medium text-[#c4c7c5] mb-2">Recent</p>
+        <div id="recentList" class="space-y-1 text-sm text-[#c4c7c5]">
+          <div class="px-3 py-2 rounded-full bg-[#004a77]/40 text-[#c2e7ff] truncate text-xs">
+            💬 Health & Fitness Session
+          </div>
         </div>
       </div>
-      <div class="flex gap-2">
-        <input id="userPrompt" type="text" placeholder="Describe symptoms or ask a fitness question..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
-        <button onclick="sendDemoMessage()" class="bg-emerald-600 hover:bg-emerald-700 px-6 py-3 rounded-xl font-semibold">
-          Send
-        </button>
-      </div>
     </div>
-  </section>
 
-  <footer class="text-center py-8 text-slate-400 text-sm">
-    © 2026 DashBox Health & AI. Built with Tailwind CSS.
-  </footer>
+    <div class="p-3 text-xs text-[#8e918f] flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span>DashBox AI • Health & Body</span>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col h-screen relative">
+
+    <!-- Top Header -->
+    <header class="px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="p-2 rounded-full hover:bg-[#282a2c] text-[#c4c7c5] md:hidden">
+          ☰
+        </button>
+        <span class="text-lg font-medium tracking-tight text-[#e3e3e3]">DashBox <span class="text-blue-400 text-xs font-semibold align-top">AI</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="startNewChat()" class="md:hidden text-xs bg-[#1e1f20] hover:bg-[#282a2c] text-[#e3e3e3] px-3 py-1.5 rounded-full border border-white/10">
+          + New
+        </button>
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 via-purple-500 to-emerald-400 flex items-center justify-center text-xs font-bold text-white shadow">
+          DB
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Chat Stream -->
+    <main id="chatBox" class="flex-1 overflow-y-auto px-4 md:px-8 py-4 max-w-3xl w-full mx-auto space-y-6">
+      
+      <!-- Welcome Hero (Disappears on first message) -->
+      <div id="welcomeScreen" class="py-10 md:py-16 space-y-6">
+        <div>
+          <h1 class="text-3xl md:text-5xl font-medium tracking-tight bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">
+            Hello, Athlete
+          </h1>
+          <p class="text-2xl md:text-4xl font-medium text-[#444746] mt-1">
+            How can I help with your body & health?
+          </p>
+        </div>
+
+        <!-- Prompt Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
+          <button onclick="useChip('Build me a 4-day bodybuilding workout split with sets and reps')" class="bg-[#1e1f20] hover:bg-[#282a2c] p-4 rounded-2xl text-left flex flex-col justify-between h-32 transition border border-white/5">
+            <span class="text-sm text-[#e3e3e3]">Build a 4-day bodybuilding split for muscle gain</span>
+            <span class="w-8 h-8 rounded-full bg-[#131314] flex items-center justify-center self-end text-sm">💪</span>
+          </button>
+
+          <button onclick="useChip('Give me a high-protein Indian fat loss diet chart under 1800 calories')" class="bg-[#1e1f20] hover:bg-[#282a2c] p-4 rounded-2xl text-left flex flex-col justify-between h-32 transition border border-white/5">
+            <span class="text-sm text-[#e3e3e3]">High-protein Indian diet plan for weight loss</span>
+            <span class="w-8 h-8 rounded-full bg-[#131314] flex items-center justify-center self-end text-sm">🥗</span>
+          </button>
+
+          <button onclick="useChip('Create a simple morning and night skincare and body care routine')" class="bg-[#1e1f20] hover:bg-[#282a2c] p-4 rounded-2xl text-left flex flex-col justify-between h-32 transition border border-white/5">
+            <span class="text-sm text-[#e3e3e3]">Daily body care, hydration & skin routine</span>
+            <span class="w-8 h-8 rounded-full bg-[#131314] flex items-center justify-center self-end text-sm">✨</span>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Floating Pill Prompt Input (Exact Gemini Style) -->
+    <footer class="px-4 pb-4 pt-2 bg-[#131314]">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-[#1e1f20] focus-within:bg-[#282a2c] rounded-3xl px-4 py-2.5 border border-white/10 transition shadow-lg">
+          <div class="flex items-center gap-3">
+            <input id="userPrompt" onkeydown="if(event.key==='Enter') sendMessage()" type="text" placeholder="Ask DashBox AI..." class="flex-1 bg-transparent text-[#e3e3e3] placeholder-[#8e918f] focus:outline-none text-sm md:text-base py-1.5" />
+            <button onclick="sendMessage()" class="w-10 h-10 rounded-full bg-[#282a2c] hover:bg-blue-600 text-[#e3e3e3] hover:text-white flex items-center justify-center transition shrink-0">
+              ➤
+            </button>
+          </div>
+        </div>
+        <p class="text-center text-[11px] text-[#8e918f] mt-2">
+          DashBox AI provides general health & fitness guidance, not medical diagnosis.
+        </p>
+      </div>
+    </footer>
+
+  </div>
 
   <script>
-    function calculateTargets() {
-      const weight = parseFloat(document.getElementById('weightInput').value);
-      const goal = document.getElementById('goalInput').value;
-      const resultBox = document.getElementById('calcResult');
-      if (!weight || weight <= 0) {
-        resultBox.textContent = "Please enter a valid weight in kg.";
-        resultBox.classList.remove('hidden');
-        return;
-      }
-      let calories = weight * 30;
-      if (goal === 'loss') calories -= 450;
-      if (goal === 'gain') calories += 350;
-      const protein = Math.round(weight * 1.8);
-      resultBox.innerHTML = `Estimated Target: <strong>${Math.round(calories)} kcal/day</strong> & <strong>${protein}g protein/day</strong>.`;
-      resultBox.classList.remove('hidden');
+    const SYSTEM_PROMPT = `You are DashBox AI, an intelligent, helpful personal health, fitness, nutrition, and body care assistant.
+- Format your responses cleanly with **bold** key terms, clear headings, and bullet points.
+- Give practical, actionable routines for weight loss, bodybuilding, and body care.
+- For symptoms, give clear general possibilities and remind the user to consult a doctor.`;
+
+    let chatHistory = [{ role: 'system', content: SYSTEM_PROMPT }];
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('hidden');
+      sb.classList.toggle('fixed');
+      sb.classList.toggle('inset-y-0');
+      sb.classList.toggle('left-0');
+      sb.classList.toggle('z-50');
     }
 
-           async function sendDemoMessage() {
+    function startNewChat() {
+      chatHistory = [{ role: 'system', content: SYSTEM_PROMPT }];
+      location.reload();
+    }
+
+    function useChip(text) {
+      document.getElementById('userPrompt').value = text;
+      sendMessage();
+    }
+
+    function formatReply(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/^###\s+(.*)$/gm, '<div class="text-base font-semibold text-blue-300 mt-4 mb-1">$1</div>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-white">$1</strong>')
+        .replace(/^\s*[\*\-]\s+(.*)$/gm, '<div class="ml-4 my-1 text-[#e3e3e3]">• $1</div>')
+        .replace(/\n/g, '<br>');
+    }
+
+    async function sendMessage() {
       const input = document.getElementById('userPrompt');
       const chatBox = document.getElementById('chatBox');
+      const welcome = document.getElementById('welcomeScreen');
       const userText = input.value.trim();
       if (!userText) return;
 
-      chatBox.innerHTML += `<div class="bg-emerald-600 p-3 rounded-lg max-w-md ml-auto">${userText}</div>`;
+      if (welcome) {
+        welcome.remove();
+        document.getElementById('recentList').innerHTML = `
+          <div class="px-3 py-2 rounded-full bg-[#004a77]/40 text-[#c2e7ff] truncate text-xs">
+            💬 ${userText}
+          </div>`;
+      }
+
+      // User Message Pill (Right side, dark surface)
+      chatBox.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-[#282a2c] text-[#e3e3e3] px-5 py-3 rounded-3xl rounded-br-md max-w-[82%] text-sm md:text-base leading-relaxed">
+            ${userText}
+          </div>
+        </div>`;
       input.value = '';
-      
-      const loadingId = 'loading-' + Date.now();
-      chatBox.innerHTML += `<div id="${loadingId}" class="bg-slate-700 p-3 rounded-lg max-w-md text-slate-300">Thinking...</div>`;
+      chatHistory.push({ role: 'user', content: userText });
+
+      // AI Response with Glowing Sparkle Icon (Left side)
+      const loadingId = 'ai-' + Date.now();
+      chatBox.innerHTML += `
+        <div class="flex items-start gap-3.5">
+          <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 text-white flex items-center justify-center text-xs shrink-0 mt-1 shadow">✦</div>
+          <div id="${loadingId}" class="text-[#e3e3e3] text-sm md:text-base leading-relaxed flex-1 animate-pulse pt-1">Thinking...</div>
+        </div>`;
       chatBox.scrollTop = chatBox.scrollHeight;
 
-      const prompt = `You are DashBox Super AI, an expert health educator, fitness coach, and nutritionist. Give clear, safe, practical advice on weight loss, bodybuilding, body care, and general health symptoms. Keep answers concise and remind users to consult a doctor for medical diagnoses.\n\nUser: ${userText}`;
       const models = ['gpt-4o-mini', 'gemini-2.0-flash', 'claude-3-5-sonnet'];
       let success = false;
 
       for (const modelName of models) {
         try {
-          const response = await puter.ai.chat(prompt, { model: modelName });
+          const response = await puter.ai.chat(chatHistory, { model: modelName });
           const aiReply = response?.message?.content || response.toString();
-          document.getElementById(loadingId).innerHTML = aiReply.replace(/\n/g, '<br>');
+          chatHistory.push({ role: 'assistant', content: aiReply });
+
+          const bubble = document.getElementById(loadingId);
+          bubble.classList.remove('animate-pulse');
+          bubble.innerHTML = formatReply(aiReply);
           success = true;
           break;
         } catch (err) {
-          console.warn(modelName + ' failed, trying next model...', err);
+          console.warn(modelName + ' failed, trying next...', err);
         }
       }
 
       if (!success) {
-        document.getElementById(loadingId).innerHTML = "AI is busy right now. Please refresh the page and try again!";
+        chatHistory.pop();
+        const bubble = document.getElementById(loadingId);
+        bubble.classList.remove('animate-pulse');
+        bubble.textContent = "Connection hiccup—please try sending that again!";
       }
       chatBox.scrollTop = chatBox.scrollHeight;
     }
-  </script>
+
