@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DashBox Health & Super AI</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-extrabold text-emerald-600">DashBox<span class="text-slate-800">AI</span></a>
+      <div class="hidden md:flex space-x-6 font-medium text-sm">
+        <a href="#weight-loss" class="hover:text-emerald-600">Weight Loss</a>
+        <a href="#bodybuilding" class="hover:text-emerald-600">Bodybuilding</a>
+        <a href="#body-care" class="hover:text-emerald-600">Body Care</a>
+        <a href="#calculator" class="hover:text-emerald-600">Calculators</a>
+      </div>
+      <a href="#ai-assistant" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
+        Ask Super AI
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="max-w-6xl mx-auto px-4 py-16 text-center">
+    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+      All-in-One Wellness & AI Platform
+    </span>
+    <h1 class="mt-4 text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
+      Your Personal <span class="text-emerald-600">Health, Fitness & AI</span> Coach
+    </h1>
+    <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">
+      Science-backed weight loss plans, muscle-building workouts, daily body care guides, and instant AI symptom & wellness guidance.
+    </p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a href="#ai-assistant" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-semibold shadow">
+        Try AI Health Check
+      </a>
+      <a href="#calculator" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-6 py-3 rounded-xl font-semibold">
+        Calorie Calculator
+      </a>
+    </div>
+  </header>
+
+  <!-- Medical Disclaimer -->
+  <div class="max-w-5xl mx-auto px-4 mb-12">
+    <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg text-sm text-amber-900">
+      <strong>Health Disclaimer:</strong> DashBox provides educational fitness, nutrition, and general health information. Always consult a qualified doctor before starting a new diet or diagnosing medical conditions.
+    </div>
+  </div>
+
+  <!-- 3 Core Pillars -->
+  <section class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div id="weight-loss" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+      <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">🔥</div>
+      <h2 class="text-xl font-bold mb-2">Weight Loss</h2>
+      <p class="text-slate-600 text-sm mb-4">Sustainable calorie deficits, high-protein Indian & global meal ideas, and fat-loss habits without starving.</p>
+      <span class="text-emerald-600 font-semibold text-sm">Explore Fat Loss Plans →</span>
+    </div>
+
+    <div id="bodybuilding" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+      <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">💪</div>
+      <h2 class="text-xl font-bold mb-2">Bodybuilding</h2>
+      <p class="text-slate-600 text-sm mb-4">Push/Pull/Legs splits, progressive overload tracking, and hypertrophy nutrition to pack on lean muscle.</p>
+      <span class="text-teal-600 font-semibold text-sm">View Workout Splits →</span>
+    </div>
+
+    <div id="body-care" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+      <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-xl flex items-center justify-center font-bold text-xl mb-4">✨</div>
+      <h2 class="text-xl font-bold mb-2">Body Care & Recovery</h2>
+      <p class="text-slate-600 text-sm mb-4">Skin health, hydration tracking, sleep optimization, and injury-prevention stretching routines.</p>
+      <span class="text-cyan-600 font-semibold text-sm">Daily Care Routines →</span>
+    </div>
+  </section>
+
+  <!-- Interactive Calorie & Protein Calculator -->
+  <section id="calculator" class="max-w-4xl mx-auto px-4 py-12">
+    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+      <h2 class="text-2xl font-bold mb-2">Quick Daily Calorie & Protein Estimator</h2>
+      <p class="text-slate-500 text-sm mb-6">Enter your current weight to estimate daily targets.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <input id="weightInput" type="number" placeholder="Weight in kg (e.g., 70)" class="border border-slate-300 rounded-xl p-3 focus:outline-none focus:border-emerald-500" />
+        <select id="goalInput" class="border border-slate-300 rounded-xl p-3 focus:outline-none focus:border-emerald-500">
+          <option value="loss">Weight Loss</option>
+          <option value="maintain">Maintain Weight</option>
+          <option value="gain">Bodybuilding / Muscle Gain</option>
+        </select>
+        <button onclick="calculateTargets()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl p-3 transition">
+          Calculate Targets
+        </button>
+      </div>
+      <div id="calcResult" class="mt-4 hidden bg-emerald-50 text-emerald-900 p-4 rounded-xl font-medium"></div>
+    </div>
+  </section>
+
+  <!-- Super AI Health Assistant Section -->
+  <section id="ai-assistant" class="max-w-4xl mx-auto px-4 py-12">
+    <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-lg">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold">🤖 Super AI Health & Fitness Assistant</h2>
+        <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">Ready to Connect API</span>
+      </div>
+      <div id="chatBox" class="bg-slate-800 h-64 rounded-xl p-4 overflow-y-auto space-y-3 text-sm mb-4">
+        <div class="bg-slate-700 p-3 rounded-lg max-w-md">
+          Hello! Ask me about symptoms, workout routines, weight loss meals, or body care.
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <input id="userPrompt" type="text" placeholder="Describe symptoms or ask a fitness question..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
+        <button onclick="sendDemoMessage()" class="bg-emerald-600 hover:bg-emerald-700 px-6 py-3 rounded-xl font-semibold">
+          Send
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center py-8 text-slate-400 text-sm">
+    © 2026 DashBox Health & AI. Built with Tailwind CSS.
+  </footer>
+
+  <script>
+    function calculateTargets() {
+      const weight = parseFloat(document.getElementById('weightInput').value);
+      const goal = document.getElementById('goalInput').value;
+      const resultBox = document.getElementById('calcResult');
+      if (!weight || weight <= 0) {
+        resultBox.textContent = "Please enter a valid weight in kg.";
+        resultBox.classList.remove('hidden');
+        return;
+      }
+      let calories = weight * 30;
+      if (goal === 'loss') calories -= 450;
+      if (goal === 'gain') calories += 350;
+      const protein = Math.round(weight * 1.8);
+      resultBox.innerHTML = `Estimated Target: <strong>${Math.round(calories)} kcal/day</strong> & <strong>${protein}g protein/day</strong>.`;
+      resultBox.classList.remove('hidden');
+    }
+
+    function sendDemoMessage() {
+      const input = document.getElementById('userPrompt');
+      const chatBox = document.getElementById('chatBox');
+      if (!input.value.trim()) return;
+      chatBox.innerHTML += `<div class="bg-emerald-600 p-3 rounded-lg max-w-md ml-auto">${input.value}</div>`;
+      chatBox.innerHTML += `<div class="bg-slate-700 p-3 rounded-lg max-w-md">UI Preview: Next, we will connect your free Gemini or Groq API key here to give real AI answers!</div>`;
+      input.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
