@@ -1,4 +1,3 @@
-
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 const ALLOWED_MODELS = new Set([
@@ -82,8 +81,9 @@ export default async function handler(req, res) {
 
   const controller = new AbortController();
 
+  req.on('aborted', () => controller.abort());
   res.on('close', () => {
-    if (!res.writableEnded) controller.abort();
+    if (!res.writableFinished) controller.abort();
   });
 
   try {
@@ -105,8 +105,7 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       const error = await response.text();
-
-      res.setHeader('Content-Type', 'application/json');
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
       return res.status(response.status).send(error);
     }
 
@@ -115,11 +114,13 @@ export default async function handler(req, res) {
       res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache, no-transform');
       res.setHeader('Connection', 'keep-alive');
+      res.setHeader('X-Accel-Buffering', 'no');
+      if (typeof res.flushHeaders === 'function') res.flushHeaders();
 
       for await (const chunk of response.body) {
         if (res.destroyed) break;
 
-        if (!res.write(chunk)) {
+        if (!res.write(Buffer.from(chunk))) {
           await new Promise(resolve => res.once('drain', resolve));
         }
       }
@@ -129,7 +130,6 @@ export default async function handler(req, res) {
     }
 
     const result = await response.text();
-
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     return res.status(200).send(result);
 
@@ -146,6 +146,6 @@ export default async function handler(req, res) {
       });
     }
 
-    return res.end();
+    if (!res.destroyed) res.end();
   }
 }
