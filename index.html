@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DashBox ULTRA — AI Fitness, Diet & Body Care Coach</title>
   <meta name="description" content="DashBox ULTRA is an AI fitness, bodybuilding, Indian fat-loss diet, and daily skin & body care coach." />
   <script>
@@ -11,7 +11,6 @@
     document.head.appendChild(t);
   </script>
   <style>
-    /* ── themes (Ultra Dark / Midnight Neon / Crimson Forge) ── */
     [data-theme="ultra-dark"] { --dbx-bg:#131314; --dbx-panel:#1e1f20; --dbx-hover:#282a2c; --dbx-border:#282a2c; --dbx-text:#e3e3e3; --dbx-muted:#8e918f; --dbx-accent:#2563eb; --dbx-soft:#60a5fa; }
     [data-theme="midnight-neon"] { --dbx-bg:#0b0f19; --dbx-panel:#111827; --dbx-hover:#1b2740; --dbx-border:#1f2a44; --dbx-text:#e5ede6; --dbx-muted:#8a97a8; --dbx-accent:#10b981; --dbx-soft:#34d399; }
     [data-theme="crimson-forge"] { --dbx-bg:#140a0c; --dbx-panel:#201115; --dbx-hover:#2b161b; --dbx-border:#33191f; --dbx-text:#f3e3e3; --dbx-muted:#a0888d; --dbx-accent:#ef4444; --dbx-soft:#f87171; }
@@ -27,12 +26,12 @@
     .pill:hover { opacity: .8; }
   </style>
 </head>
-<body id="appBody" data-theme="ultra-dark" class="bg-[var(--dbx-bg)] text-[var(--dbx-text)] font-sans h-screen flex overflow-hidden transition-colors duration-300">
-  <div class="flex-1 flex flex-col h-screen">
-    <header class="px-4 py-3 flex items-center justify-between gap-2 border-b border-[var(--dbx-border)]">
+<body id="appBody" data-theme="ultra-dark" class="bg-[var(--dbx-bg)] text-[var(--dbx-text)] font-sans h-[100dvh] flex overflow-hidden transition-colors duration-300">
+  <div class="flex-1 flex flex-col h-[100dvh]">
+    <header class="px-3 sm:px-4 py-3 flex items-center justify-between gap-2 border-b border-[var(--dbx-border)] shrink-0">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="text-lg font-semibold whitespace-nowrap">DashBox <span class="text-xs text-[var(--dbx-soft)]">ULTRA</span></span>
-        <select id="modeSelect" data-testid="mode-select" title="Coach specialty" class="w-36 sm:w-44 text-xs px-2.5 py-1.5 rounded-full border border-[var(--dbx-border)] bg-[var(--dbx-panel)] text-[var(--dbx-soft)] focus:outline-none truncate">
+        <span class="text-base sm:text-lg font-semibold whitespace-nowrap">DashBox <span class="text-xs text-[var(--dbx-soft)]">ULTRA</span></span>
+        <select id="modeSelect" data-testid="mode-select" title="Coach specialty" class="w-28 sm:w-44 text-xs px-2 py-1.5 rounded-full border border-[var(--dbx-border)] bg-[var(--dbx-panel)] text-[var(--dbx-soft)] focus:outline-none truncate">
           <option value="all">All-in-One Coach</option>
           <option value="gym">Bodybuilding & Gym</option>
           <option value="diet">Fat Loss & Diet</option>
@@ -40,28 +39,30 @@
         </select>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="soundBtn" onclick="toggleSound()" data-testid="sound-toggle" title="Sound on" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🔊</button>
-        <button onclick="cycleTheme()" data-testid="theme-toggle" title="Theme: Ultra Dark" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🎨</button>
-        <button onclick="newChat()" data-testid="new-chat-button" title="Start new chat" class="text-xs bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] px-3 py-1.5 rounded-full border border-[var(--dbx-border)]">+ New</button>
+        <a href="https://wa.me" class="text-xs bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/30 px-2.5 py-1.5 rounded-full flex items-center gap-1">
+          <span>💬</span><span class="hidden sm:inline">WhatsApp AI</span>
+        </a>
+        <button id="soundBtn" type="button" onclick="toggleSound()" data-testid="sound-toggle" title="Sound on" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🔊</button>
+        <button type="button" onclick="cycleTheme()" data-testid="theme-toggle" title="Theme: Ultra Dark" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🎨</button>
+        <button type="button" onclick="newChat()" data-testid="new-chat-button" title="Start new chat" class="text-xs bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] px-2.5 py-1.5 rounded-full border border-[var(--dbx-border)]">+ New</button>
       </div>
     </header>
-
     <main id="chatBox" class="flex-1 overflow-y-auto px-4 md:px-8 py-6 max-w-3xl w-full mx-auto space-y-5">
-      <div id="welcomeScreen" class="py-8 space-y-6 msg-anim">
+      <div id="welcomeScreen" class="py-6 sm:py-8 space-y-6 msg-anim">
         <div class="space-y-3">
-          <h1 class="text-4xl md:text-5xl font-semibold bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">Hello, Athlete</h1>
-          <p class="text-lg md:text-xl text-[var(--dbx-muted)]">What are we sculpting today? Pick a protocol, ask anything, or snap a meal.</p>
+          <h1 class="text-3xl sm:text-5xl font-semibold bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">Hello, Athlete</h1>
+          <p class="text-base sm:text-xl text-[var(--dbx-muted)]">What are we sculpting today? Pick a protocol, ask anything, or snap a meal.</p>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <button onclick="useChip('Build a 4-day bodybuilding workout split with sets, reps and rest times')" data-testid="welcome-chip-split" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
+          <button type="button" onclick="useChip('Build a 4-day bodybuilding workout split with sets, reps and rest times')" data-testid="welcome-chip-split" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
             <div class="text-sm font-semibold">💪 4-Day Muscle Split</div>
             <div class="text-xs text-[var(--dbx-muted)] mt-0.5">Hypertrophy push/pull/legs protocol</div>
           </button>
-          <button onclick="useChip('High-protein Indian fat loss diet chart under 1800 kcal')" data-testid="welcome-chip-diet" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
+          <button type="button" onclick="useChip('High-protein Indian fat loss diet chart under 1800 kcal')" data-testid="welcome-chip-diet" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
             <div class="text-sm font-semibold">🥗 Indian Fat Loss Diet</div>
             <div class="text-xs text-[var(--dbx-muted)] mt-0.5">High-protein meals under 1800 kcal</div>
           </button>
-          <button onclick="useChip('Simple morning and night skin and body care routine')" data-testid="welcome-chip-care" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
+          <button type="button" onclick="useChip('Simple morning and night skin and body care routine')" data-testid="welcome-chip-care" class="bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] p-4 rounded-2xl text-left border border-[var(--dbx-border)] transition">
             <div class="text-sm font-semibold">✨ Daily Body Care</div>
             <div class="text-xs text-[var(--dbx-muted)] mt-0.5">Skin, hair & recovery routine</div>
           </button>
@@ -69,27 +70,25 @@
       </div>
     </main>
 
-    <footer class="px-4 pb-4 pt-2">
+    <footer class="px-4 pb-4 pt-2 shrink-0">
       <div class="max-w-3xl mx-auto">
         <div id="imgPreview" class="hidden mb-2 items-center gap-2 bg-[var(--dbx-panel)] px-3 py-1 rounded-full text-xs text-[var(--dbx-soft)] w-fit border border-[var(--dbx-border)]">
           <span id="imgName">Photo ready</span>
-          <button onclick="clearImg()" class="text-red-400 font-bold">✕</button>
+          <button type="button" onclick="clearImg()" class="text-red-400 font-bold">✕</button>
         </div>
         <div class="bg-[var(--dbx-panel)] rounded-3xl px-3 py-2 border border-[var(--dbx-border)] flex items-center gap-1.5 shadow-lg">
           <label class="cursor-pointer w-9 h-9 rounded-full hover:bg-[var(--dbx-hover)] flex items-center justify-center text-base shrink-0" title="Camera or gallery">
             📷<input id="imgInput" type="file" accept="image/*" class="hidden" onchange="pickImg(event)" />
           </label>
-          <button id="micBtn" onclick="startVoice()" class="w-9 h-9 rounded-full hover:bg-[var(--dbx-hover)] flex items-center justify-center text-base shrink-0" title="Voice input">🎙️</button>
-          <input id="userPrompt" data-testid="chat-input" onkeydown="if(event.key==='Enter') sendMessage()" type="text" placeholder="Ask workout, diet, or snap a meal..." class="flex-1 min-w-0 bg-transparent placeholder-[var(--dbx-muted)] focus:outline-none text-sm md:text-base py-1.5 px-1" />
-          <button id="sendBtn" onclick="sendMessage()" data-testid="send-button" class="w-9 h-9 rounded-full bg-[var(--dbx-accent)] hover:opacity-90 text-white flex items-center justify-center shrink-0 transition active:scale-95">➤</button>
+          <button id="micBtn" type="button" onclick="startVoice()" class="w-9 h-9 rounded-full hover:bg-[var(--dbx-hover)] flex items-center justify-center text-base shrink-0" title="Voice input">🎙️</button>
+          <input id="userPrompt" data-testid="chat-input" onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendMessage(); }" type="text" placeholder="Ask workout, diet, or snap a meal..." class="flex-1 min-w-0 bg-transparent placeholder-[var(--dbx-muted)] focus:outline-none text-sm md:text-base py-1.5 px-1" />
+          <button id="sendBtn" type="button" onclick="sendMessage()" data-testid="send-button" class="w-9 h-9 rounded-full bg-[var(--dbx-accent)] hover:opacity-90 text-white flex items-center justify-center shrink-0 transition active:scale-95">➤</button>
         </div>
       </div>
     </footer>
   </div>
-
   <div id="toast"></div>
   <script>
-    // ── GROQ API CONFIG ──
     const GROQ_API_URL = '/api/chat';
     const TEXT_MODEL = 'openai/gpt-oss-120b';
     const VISION_MODEL = 'qwen/qwen3.8-27b';
@@ -150,7 +149,6 @@
       document.querySelector('[data-testid="theme-toggle"]').title = 'Theme: ' + themeNames[themes[themeIdx]];
       beep(700, 0.1);
     }
-
     function formatReply(raw) {
       const parts = raw.split('FOLLOWUPS:');
       const lines = parts[0].trim().split('\n').filter(l => l.trim() !== '');
@@ -193,16 +191,16 @@
         row.appendChild(b);
         return b;
       };
-      mk('🔈 Listen', 'var(--dbx-soft)', () => toggleSpeak(text, row));
+      mk('🔈 Listen', 'var(--dbx-soft)', () => toggleSpeak(text));
       mk('Copy', 'var(--dbx-muted)', () => {
         navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard')).catch(() => toast('Browser blocked clipboard access'));
       });
-      mk('WhatsApp', '#34d399', () => window.open('https://wa' + '.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'));
+      mk('WhatsApp', '#34d399', () => {
+        window.location.href = 'https://wa' + '.me/?text=' + encodeURIComponent(text);
+      });
       chipsHost.appendChild(row);
-      return row;
     }
-
-    function toggleSpeak(text, row) {
+    function toggleSpeak(text) {
       if (!('speechSynthesis' in window)) return toast('Voice playback is not supported in this browser.');
       if (speaking) {
         window.speechSynthesis.cancel();
@@ -232,6 +230,7 @@
       });
       host.appendChild(wrap);
     }
+
     function pickImg(e) {
       const f = e.target.files[0];
       e.target.value = '';
@@ -304,13 +303,12 @@
       $('userPrompt').value = '';
       const w = document.createElement('div');
       w.id = 'welcomeScreen';
-      w.className = 'py-8 space-y-6 msg-anim';
+      w.className = 'py-6 sm:py-8 space-y-6 msg-anim';
       w.innerHTML = document.getElementById('welcomeTemplate').innerHTML;
       $('chatBox').innerHTML = '';
       $('chatBox').appendChild(w);
       beep(700, 0.1);
     }
-
     async function sendMessage(textArg) {
       if (streaming) return;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -361,24 +359,24 @@
       controller = new AbortController();
       const el = $(aiId);
 
+      // Automatically disable SSE streaming inside Instagram, WhatsApp & Facebook in-app browsers
+      const isInApp = /Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent);
+      const useStream = !isInApp;
       try {
-               const res = await fetch(GROQ_API_URL, {
+        const res = await fetch(GROQ_API_URL, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             model: currentImg ? VISION_MODEL : TEXT_MODEL,
             messages: messages,
-            stream: true,
+            stream: useStream,
             temperature: 0.7,
             max_tokens: 1500
           }),
           signal: controller.signal
         });
 
-        if (!res.ok || !res.body) {
+        if (!res.ok) {
           let detail = 'Request failed with ' + res.status;
           try {
             const j = await res.json();
@@ -387,37 +385,47 @@
           throw new Error(detail);
         }
 
-        const reader = res.body.getReader();
-        const dec = new TextDecoder();
-        let buf = '', full = '', host = el.parentElement;
+        let full = '', host = el.parentElement;
 
-        const processChunk = (p) => {
-          const line = p.trim();
-          if (!line.startsWith('data:')) return;
-          const payload = line.slice(5).trim();
-          if (!payload || payload === '[DONE]') return;
-          let ev;
-          try { ev = JSON.parse(payload); } catch { return; }
-          const delta = ev.choices && ev.choices[0] && ev.choices[0].delta && ev.choices[0].delta.content;
-          if (delta) {
-            full += delta;
-            el.style.color = '';
-            el.innerHTML = formatReply(full).main;
-            scrollDown();
-          } else if (ev.error) {
-            throw new Error(ev.error.message || 'Stream error');
+        if (useStream && res.body && res.body.getReader) {
+          const reader = res.body.getReader();
+          const dec = new TextDecoder();
+          let buf = '';
+
+          const processChunk = (p) => {
+            const line = p.trim();
+            if (!line.startsWith('data:')) return;
+            const payload = line.slice(5).trim();
+            if (!payload || payload === '[DONE]') return;
+            let ev;
+            try { ev = JSON.parse(payload); } catch { return; }
+            const delta = ev.choices && ev.choices[0] && ev.choices[0].delta && ev.choices[0].delta.content;
+            if (delta) {
+              full += delta;
+              el.style.color = '';
+              el.innerHTML = formatReply(full).main;
+              scrollDown();
+            } else if (ev.error) {
+              throw new Error(ev.error.message || 'Stream error');
+            }
+          };
+
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            const parts = buf.split('\n\n');
+            buf = parts.pop();
+            for (const p of parts) processChunk(p);
           }
-        };
-
-        for (;;) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buf += dec.decode(value, { stream: true });
-          const parts = buf.split('\n\n');
-          buf = parts.pop();
-          for (const p of parts) processChunk(p);
+          if (buf.trim()) processChunk(buf);
+        } else {
+          // Non-streaming JSON fallback for Instagram & WhatsApp browsers
+          const data = await res.json();
+          full = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+          el.style.color = '';
         }
-        if (buf.trim()) processChunk(buf);
+
         if (!full.trim()) throw new Error('No reply came back — tap Send again.');
 
         el.classList.remove('cursor');
