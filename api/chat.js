@@ -62,11 +62,7 @@ export default async function handler(req, res) {
     });
   }
 
-  if (
-    !Array.isArray(messages) ||
-    messages.length < 1 ||
-    messages.length > 20
-  ) {
+  if (!Array.isArray(messages) || messages.length < 1 || messages.length > 20) {
     return res.status(400).json({
       error: { message: 'Invalid messages array.' }
     });
@@ -75,10 +71,7 @@ export default async function handler(req, res) {
   const validMessages = messages.every(message =>
     message &&
     ['system', 'user', 'assistant'].includes(message.role) &&
-    (
-      typeof message.content === 'string' ||
-      Array.isArray(message.content)
-    )
+    (typeof message.content === 'string' || Array.isArray(message.content))
   );
 
   if (!validMessages) {
@@ -104,14 +97,8 @@ export default async function handler(req, res) {
         model,
         messages,
         stream: Boolean(stream),
-        temperature: Math.min(
-          2,
-          Math.max(0, Number(temperature) || 0.4)
-        ),
-        max_tokens: Math.min(
-          4096,
-          Math.max(1, Number(max_tokens) || 1500)
-        )
+        temperature: Math.min(2, Math.max(0, Number(temperature) || 0.4)),
+        max_tokens: Math.min(4096, Math.max(1, Number(max_tokens) || 1500))
       }),
       signal: controller.signal
     });
@@ -119,18 +106,13 @@ export default async function handler(req, res) {
     if (!response.ok) {
       const error = await response.text();
 
-      return res
-        .status(response.status)
-        .setHeader('Content-Type', 'application/json')
-        .send(error);
+      res.setHeader('Content-Type', 'application/json');
+      return res.status(response.status).send(error);
     }
 
     if (stream && response.body) {
       res.status(200);
-      res.setHeader(
-        'Content-Type',
-        'text/event-stream; charset=utf-8'
-      );
+      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache, no-transform');
       res.setHeader('Connection', 'keep-alive');
 
@@ -148,10 +130,8 @@ export default async function handler(req, res) {
 
     const result = await response.text();
 
-    return res
-      .status(200)
-      .setHeader('Content-Type', 'application/json; charset=utf-8')
-      .send(result);
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    return res.status(200).send(result);
 
   } catch (error) {
     if (error?.name === 'AbortError') return;
@@ -169,4 +149,3 @@ export default async function handler(req, res) {
     return res.end();
   }
 }
-
