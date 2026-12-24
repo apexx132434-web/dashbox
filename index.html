@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>DashBox ULTRA — AI Fitness, Diet & Body Care Coach</title>
   <meta name="description" content="DashBox ULTRA is an AI fitness, bodybuilding, Indian fat-loss diet, and daily skin & body care coach." />
-  <script src="https://jsdelivr.net"></script>
+  <meta name="theme-color" content="#131314" />
+  <meta property="og:title" content="DashBox ULTRA — AI Fitness Coach" />
+  <meta property="og:description" content="Your AI fitness, nutrition and body-care coach." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <script src="https://tailwindcss.com"></script>
   <style>
     [data-theme="ultra-dark"] { --dbx-bg:#131314; --dbx-panel:#1e1f20; --dbx-hover:#282a2c; --dbx-border:#282a2c; --dbx-text:#e3e3e3; --dbx-muted:#8e918f; --dbx-accent:#2563eb; --dbx-soft:#60a5fa; }
     [data-theme="midnight-neon"] { --dbx-bg:#0b0f19; --dbx-panel:#111827; --dbx-hover:#1b2740; --dbx-border:#1f2a44; --dbx-text:#e5ede6; --dbx-muted:#8a97a8; --dbx-accent:#10b981; --dbx-soft:#34d399; }
@@ -23,7 +28,7 @@
   </style>
 </head>
 <body id="appBody" data-theme="ultra-dark" class="bg-[var(--dbx-bg)] text-[var(--dbx-text)] font-sans min-h-[100dvh] flex flex-col">
-  <div class="flex-1 flex flex-col h-[100dvh] max-h-[100dvh]">
+  <div class="flex-1 flex flex-col min-h-[100dvh] h-[100dvh] max-h-[100dvh]">
     <header class="px-3 sm:px-4 py-3 flex items-center justify-between gap-2 border-b border-[var(--dbx-border)] shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-base sm:text-lg font-semibold whitespace-nowrap">DashBox <span class="text-xs text-[var(--dbx-soft)]">ULTRA</span></span>
@@ -36,10 +41,12 @@
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="soundBtn" type="button" onclick="toggleSound()" title="Sound on" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🔊</button>
-        <button type="button" onclick="cycleTheme()" title="Theme: Ultra Dark" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🎨</button>
+        <button id="themeBtn" type="button" onclick="cycleTheme()" title="Theme: Ultra Dark" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🎨</button>
+        <button type="button" onclick="shareWebsite()" title="Share DashBox ULTRA" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">↗️</button>
         <button type="button" onclick="newChat()" title="Start new chat" class="text-xs bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] px-2.5 py-1.5 rounded-full border border-[var(--dbx-border)]">+ New</button>
       </div>
     </header>
+
     <main id="chatBox" class="flex-1 overflow-y-auto px-4 md:px-8 py-6 max-w-3xl w-full mx-auto space-y-5">
       <div id="welcomeScreen" class="py-6 sm:py-8 space-y-6 msg-anim">
         <div class="space-y-3">
@@ -84,8 +91,8 @@
   <div id="toast"></div>
   <script>
     const GROQ_API_URL = '/api/chat';
-    const TEXT_MODEL = 'openai/gpt-oss-120b';
-    const VISION_MODEL = 'qwen/qwen3.8-27b';
+    const TEXT_MODEL = 'llama-3.3-70b-versatile';
+    const VISION_MODEL = 'meta-llama/llama-4-scout-17b-16e-instruct';
 
     const MODE_PROMPTS = {
       all: 'You are DashBox ULTRA, an elite all-in-one fitness, bodybuilding, Indian fat-loss nutrition, and daily skin & body care coach. Give precise, science-backed, structured advice with exact sets, reps, rest times, and Indian macro calculations.',
@@ -97,17 +104,20 @@
     const FORMAT_INSTRUCTION = '\n\nFormatting rules: Use clean markdown headings (###), bullet points (* ), and **bold** text. At the very end of your response, add a single line formatted strictly as:\nFOLLOWUPS: Short follow-up 1 | Short follow-up 2 | Short follow-up 3';
 
     let soundOn = true, themeIdx = 0, streaming = false;
-    let imgData = null, history = [], controller = null, speaking = null;
+    let imgData = null, history = [], controller = null;
+    let speaking = null, speakingText = null, activeRecognition = null;
+
     const themes = ['ultra-dark', 'midnight-neon', 'crimson-forge'];
     const themeNames = { 'ultra-dark': 'Ultra Dark', 'midnight-neon': 'Midnight Neon', 'crimson-forge': 'Crimson Forge' };
     const $ = (id) => document.getElementById(id);
 
     function escapeHtml(s) {
-      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function toast(msg) {
       const t = $('toast');
+      if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(t._h);
@@ -127,7 +137,7 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
+      } catch (_) {}
     }
 
     function toggleSound() {
@@ -140,27 +150,28 @@
     function cycleTheme() {
       themeIdx = (themeIdx + 1) % themes.length;
       $('appBody').dataset.theme = themes[themeIdx];
-      document.querySelector('[data-testid="theme-toggle"]').title = 'Theme: ' + themeNames[themes[themeIdx]];
+      const themeButton = $('themeBtn');
+      if (themeButton) themeButton.title = 'Theme: ' + themeNames[themes[themeIdx]];
       beep(700, 0.1);
     }
 
     function formatReply(raw) {
       const parts = raw.split('FOLLOWUPS:');
-      const lines = parts[0].trim().split('\n').filter(l => l.trim() !== '');
+      const lines = parts[0].trim().split(/\r?\n/).filter(l => l.trim() !== '');
       const main = lines.map(line => {
         const trimmed = line.trim();
-        let s = escapeHtml(line);
-        s = s.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold" style="color:var(--dbx-soft)">$1</strong>');
-        s = s.replace(/\*(.*?)\*/g, '<em class="italic">$1</em>');
+        let s = escapeHtml(trimmed);
+        s = s.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold" style="color:var(--dbx-soft)">$1</strong>');
+        s = s.replace(/(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)/g, '<em class="italic">$1</em>');
         if (/^#{1,6}\s/.test(trimmed)) {
           return '<div class="text-base font-bold mt-2 mb-1" style="color:var(--dbx-soft)">' + s.replace(/^#{1,6}\s/, '') + '</div>';
         }
         if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) {
-          return '<div class="ml-3 my-0.5 flex gap-2"><span style="color:var(--dbx-soft)">•</span><span>' + s.trim().slice(2) + '</span></div>';
+          return '<div class="ml-3 my-0.5 flex gap-2"><span style="color:var(--dbx-soft)">•</span><span>' + s.slice(2) + '</span></div>';
         }
         if (/^\d+\.\s/.test(trimmed)) {
           const num = trimmed.match(/^\d+\./)[0];
-          return '<div class="ml-3 my-0.5 flex gap-2"><span class="font-semibold" style="color:var(--dbx-soft)">' + num + '</span><span>' + s.trim().replace(/^\d+\.\s/, '') + '</span></div>';
+          return '<div class="ml-3 my-0.5 flex gap-2"><span class="font-semibold" style="color:var(--dbx-soft)">' + num + '</span><span>' + s.replace(/^\d+\.\s/, '') + '</span></div>';
         }
         return '<div class="my-1">' + s + '</div>';
       }).join('');
@@ -170,7 +181,7 @@
 
     function scrollDown() {
       const b = $('chatBox');
-      b.scrollTop = b.scrollHeight;
+      if (b) b.scrollTop = b.scrollHeight;
     }
 
     function makeActionRow(text, chipsHost) {
@@ -188,30 +199,71 @@
       };
       mk('🔈 Listen', 'var(--dbx-soft)', () => toggleSpeak(text));
       mk('Copy', 'var(--dbx-muted)', () => {
-        navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard')).catch(() => toast('Browser blocked clipboard access'));
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => toast('Copied to clipboard'))
+            .catch(() => window.prompt('Copy this text:', text));
+        } else {
+          window.prompt('Copy this text:', text);
+        }
       });
-      mk('WhatsApp', '#34d399', () => {
-        window.location.href = 'https://wa' + '.me/?text=' + encodeURIComponent(text);
-      });
+      mk('WhatsApp', '#34d399', () => shareOnWhatsApp(text));
       chipsHost.appendChild(row);
     }
-    function toggleSpeak(text) {
-      if (!('speechSynthesis' in window)) return toast('Voice playback is not supported in this browser.');
-      if (speaking) {
-        window.speechSynthesis.cancel();
-        speaking = null;
-        return;
+
+    async function shareWebsite() {
+      const shareData = {
+        title: 'DashBox ULTRA — AI Fitness Coach',
+        text: 'Try DashBox ULTRA, your AI fitness, diet and body-care coach:',
+        url: window.location.href
+      };
+      try {
+        if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
+          await navigator.share(shareData);
+          toast('Share menu opened');
+          return;
+        }
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
       }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text.replace(/[*#•|]/g, ' '));
-      u.lang = 'en-IN';
-      u.onend = u.onerror = () => { speaking = null; };
-      speaking = u;
-      window.speechSynthesis.speak(u);
+      const link = window.location.href;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(link);
+          toast('Website link copied — paste it into Instagram or WhatsApp');
+          return;
+        }
+      } catch (_) {}
+      window.prompt('Copy your DashBox ULTRA link:', link);
     }
 
+    function shareOnWhatsApp(text) {
+      const safeText = text && text.length > 1500 ? text.slice(0, 1500) + '...' : text;
+      const message = (safeText ? safeText + '\n\n' : '') + 'Try DashBox ULTRA: ' + window.location.href;
+      const waBase = 'https://' + 'wa.me/?text=';
+      window.open(waBase + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+    }
+
+    function toggleSpeak(text) {
+      if (!('speechSynthesis' in window)) return toast('Voice playback is not supported in this browser.');
+      const wasSame = speakingText === text && window.speechSynthesis.speaking;
+      window.speechSynthesis.cancel();
+      speaking = null;
+      speakingText = null;
+      if (wasSame) return;
+
+      const clean = text.replace(/[*#•|]/g, ' ').trim();
+      if (!clean) return;
+
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'en-IN';
+      u.onend = u.onerror = () => { speaking = null; speakingText = null; };
+      speaking = u;
+      speakingText = text;
+      window.speechSynthesis.speak(u);
+    }
     function addFollowups(list, host) {
-      if (!list.length) return;
+      if (!Array.isArray(list) || !list.length) return;
       const wrap = document.createElement('div');
       wrap.className = 'flex flex-wrap gap-2 mt-2';
       list.forEach(f => {
@@ -227,10 +279,11 @@
     }
 
     function pickImg(e) {
-      const f = e.target.files[0];
-      e.target.value = '';
+      const f = e.target?.files?.[0];
+      if (e.target) e.target.value = '';
       if (!f) return;
       if (!f.type.startsWith('image/')) return toast('That file is not an image.');
+
       const r = new FileReader();
       r.onload = async () => {
         imgData = await downscale(String(r.result));
@@ -247,14 +300,18 @@
         const img = new Image();
         img.onload = () => {
           try {
-            const scale = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+            const maxDim = Math.max(img.naturalWidth, img.naturalHeight);
+            if (!maxDim) return resolve(dataUrl);
+            const scale = Math.min(1, 1280 / maxDim);
             if (scale === 1 && dataUrl.length < 2000000) return resolve(dataUrl);
             const c = document.createElement('canvas');
             c.width = Math.round(img.naturalWidth * scale);
             c.height = Math.round(img.naturalHeight * scale);
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
             resolve(c.toDataURL('image/jpeg', 0.85));
-          } catch (e) { resolve(dataUrl); }
+          } catch (_) {
+            resolve(dataUrl);
+          }
         };
         img.onerror = () => resolve(dataUrl);
         img.src = dataUrl;
@@ -263,25 +320,50 @@
 
     function clearImg() {
       imgData = null;
-      $('imgInput').value = '';
-      $('imgPreview').classList.add('hidden');
-      $('imgPreview').classList.remove('flex');
+      if ($('imgInput')) $('imgInput').value = '';
+      if ($('imgPreview')) {
+        $('imgPreview').classList.add('hidden');
+        $('imgPreview').classList.remove('flex');
+      }
     }
 
     function startVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return toast('Voice input is not supported in this browser.');
-      const rec = new SR();
-      rec.lang = 'en-IN';
-      $('micBtn').textContent = '🔴';
-      beep(520, 0.12);
-      rec.onresult = e => {
+
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch (_) {}
+        activeRecognition = null;
         $('micBtn').textContent = '🎙️';
-        const t = e.results[0][0].transcript;
-        if (t) sendMessage(t);
-      };
-      rec.onerror = rec.onend = () => { $('micBtn').textContent = '🎙️'; };
-      rec.start();
+        return;
+      }
+
+      try {
+        const rec = new SR();
+        rec.lang = 'en-IN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        activeRecognition = rec;
+        $('micBtn').textContent = '🔴';
+        beep(520, 0.12);
+
+        rec.onresult = e => {
+          const t = e.results?.[0]?.[0]?.transcript;
+          if (t) sendMessage(t);
+        };
+        rec.onerror = e => {
+          if (e.error !== 'aborted') toast('Voice input error — try again.');
+        };
+        rec.onend = () => {
+          activeRecognition = null;
+          $('micBtn').textContent = '🎙️';
+        };
+        rec.start();
+      } catch (_) {
+        activeRecognition = null;
+        $('micBtn').textContent = '🎙️';
+        toast('Could not start microphone.');
+      }
     }
 
     function useChip(t) { sendMessage(t); }
@@ -290,25 +372,29 @@
       if (controller) controller.abort();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       speaking = null;
+      speakingText = null;
       streaming = false;
       $('sendBtn').disabled = false;
       history = [];
-      imgData = null;
       clearImg();
       $('userPrompt').value = '';
-      const w = document.createElement('div');
-      w.id = 'welcomeScreen';
-      w.className = 'py-6 sm:py-8 space-y-6 msg-anim';
-      w.innerHTML = document.getElementById('welcomeTemplate').innerHTML;
       $('chatBox').innerHTML = '';
-      $('chatBox').appendChild(w);
+
+      const tpl = document.getElementById('welcomeTemplate');
+      if (tpl) {
+        const w = document.createElement('div');
+        w.id = 'welcomeScreen';
+        w.className = 'py-6 sm:py-8 space-y-6 msg-anim';
+        w.innerHTML = tpl.innerHTML;
+        $('chatBox').appendChild(w);
+      }
       beep(700, 0.1);
     }
-
     async function sendMessage(textArg) {
       if (streaming) return;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       speaking = null;
+      speakingText = null;
 
       const input = $('userPrompt');
       const text = (textArg !== undefined ? String(textArg) : input.value).trim();
@@ -320,11 +406,22 @@
 
       const currentImg = imgData;
       const display = text || 'Analyze this photo for calories, protein, and how it fits my goals.';
-      const imgTag = currentImg ? '<img src="' + currentImg + '" class="mt-2 max-h-36 rounded-xl" />' : '';
+
       const bubble = document.createElement('div');
       bubble.className = 'flex justify-end msg-anim';
-      bubble.innerHTML = '<div class="bg-[var(--dbx-accent)] text-white px-5 py-3.5 rounded-3xl rounded-br-sm max-w-[85%] text-sm md:text-base">' + escapeHtml(display) + imgTag + '</div>';
+      const innerBubble = document.createElement('div');
+      innerBubble.className = 'bg-[var(--dbx-accent)] text-white px-5 py-3.5 rounded-3xl rounded-br-sm max-w-[85%] text-sm md:text-base';
+      innerBubble.textContent = display;
+
+      if (currentImg) {
+        const imgEl = document.createElement('img');
+        imgEl.src = currentImg;
+        imgEl.className = 'mt-2 max-h-36 rounded-xl';
+        innerBubble.appendChild(imgEl);
+      }
+      bubble.appendChild(innerBubble);
       $('chatBox').appendChild(bubble);
+
       input.value = '';
       clearImg();
 
@@ -352,7 +449,7 @@
 
       streaming = true;
       $('sendBtn').disabled = true;
-      try { controller = new AbortController(); } catch (e) { controller = null; }
+      controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const el = $(aiId);
 
       const isInApp = /Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent);
@@ -364,7 +461,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             model: currentImg ? VISION_MODEL : TEXT_MODEL,
-            messages: messages,
+            messages,
             stream: useStream,
             temperature: 0.4,
             max_tokens: 1500
@@ -376,48 +473,52 @@
           let detail = 'Request failed with ' + res.status;
           try {
             const j = await res.json();
-            if (j && j.error && j.error.message) detail = j.error.message;
-          } catch (e) {}
+            if (j?.error?.message) detail = j.error.message;
+          } catch (_) {}
           throw new Error(detail);
         }
 
-        let full = '', host = el.parentElement;
+        let full = '';
+        const host = el.parentElement;
 
         if (useStream && res.body && res.body.getReader) {
           const reader = res.body.getReader();
           const dec = new TextDecoder();
           let buf = '';
 
-          const processChunk = (p) => {
-            const line = p.trim();
-            if (!line.startsWith('data:')) return;
-            const payload = line.slice(5).trim();
-            if (!payload || payload === '[DONE]') return;
-            let ev;
-            try { ev = JSON.parse(payload); } catch { return; }
-            const delta = ev.choices && ev.choices[0] && ev.choices[0].delta && ev.choices[0].delta.content;
-            if (delta) {
-              full += delta;
-              el.style.color = '';
-              el.innerHTML = formatReply(full).main;
-              scrollDown();
-            } else if (ev.error) {
-              throw new Error(ev.error.message || 'Stream error');
+          const processChunk = (chunkBlock) => {
+            const lines = chunkBlock.split(/\r?\n/);
+            for (const rawLine of lines) {
+              const line = rawLine.trim();
+              if (!line.startsWith('data:')) continue;
+              const payload = line.slice(5).trim();
+              if (!payload || payload === '[DONE]') continue;
+              let ev;
+              try { ev = JSON.parse(payload); } catch { continue; }
+              if (ev.error) throw new Error(ev.error.message || 'Stream error');
+              const delta = ev.choices?.[0]?.delta?.content;
+              if (delta) {
+                full += delta;
+                el.style.color = '';
+                el.innerHTML = formatReply(full).main;
+                scrollDown();
+              }
             }
           };
 
-          for (;;) {
+          while (true) {
             const { value, done } = await reader.read();
             if (done) break;
             buf += dec.decode(value, { stream: true });
-            const parts = buf.split('\n\n');
+            const parts = buf.split(/\r?\n\r?\n/);
             buf = parts.pop();
             for (const p of parts) processChunk(p);
           }
+          buf += dec.decode();
           if (buf.trim()) processChunk(buf);
         } else {
           const data = await res.json();
-          full = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+          full = data.choices?.[0]?.message?.content || '';
           el.style.color = '';
         }
 
@@ -425,17 +526,18 @@
 
         el.classList.remove('cursor');
         wrap.querySelector('div').classList.remove('dbx-spin');
-        history.push({ role: 'assistant', content: full });
 
         const { main, followups } = formatReply(full);
         const cleanText = full.split('FOLLOWUPS:')[0].trim();
+        history.push({ role: 'assistant', content: cleanText });
+
         el.innerHTML = main;
         addFollowups(followups, host);
         makeActionRow(cleanText, host);
         beep(820, 0.14);
         scrollDown();
       } catch (e) {
-        if (e && e.name === 'AbortError') {
+        if (e?.name === 'AbortError') {
           wrap.remove();
           return;
         }
@@ -454,11 +556,13 @@
       }
     }
 
-    const ws = document.createElement('template');
-    ws.id = 'welcomeTemplate';
-    ws.innerHTML = $('welcomeScreen').innerHTML;
-    document.body.appendChild(ws);
+    const welcomeEl = $('welcomeScreen');
+    if (welcomeEl) {
+      const ws = document.createElement('template');
+      ws.id = 'welcomeTemplate';
+      ws.innerHTML = welcomeEl.innerHTML;
+      document.body.appendChild(ws);
+    }
   </script>
 </body>
 </html>
-
