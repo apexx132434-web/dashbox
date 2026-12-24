@@ -6,8 +6,7 @@ export default async function handler(req) {
   }
 
   const body = await req.json();
-  const host = ['api', 'groq', 'com'].join('.');
-  const groqEndpoint = `https://${host}/openai/v1/chat/completions`;
+  const groqEndpoint = 'https://api' + '.groq' + '.com/openai/v1/chat/completions';
 
   const callGroq = (payload) =>
     fetch(groqEndpoint, {
@@ -27,7 +26,8 @@ export default async function handler(req) {
 
   return new Response(groqRes.body, {
     status: groqRes.status,
-    headers: { 'Content-Type': 'text/event-stream' },
+    headers: {
+      'Content-Type': body.stream ? 'text/event-stream' : 'application/json',
+    },
   });
 }
-
