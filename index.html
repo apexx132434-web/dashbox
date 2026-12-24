@@ -89,8 +89,19 @@
 
   <div id="toast"></div>
   <script>
-   const API_URL = 'https://dashbox-ultra--2xh4cpni' + '.preview' + '.emergentagent' + '.com/api/chat';
+    // ── GROQ API CONFIG ──
+    const GROQ_API_URL = '/api/chat';
+    const TEXT_MODEL = 'llama-3.3-70b-versatile';
+    const VISION_MODEL = 'meta-llama/llama-4-scout-17b-16e-instruct';
 
+    const MODE_PROMPTS = {
+      all: 'You are DashBox ULTRA, an elite all-in-one fitness, bodybuilding, Indian fat-loss nutrition, and daily skin & body care coach. Give actionable, structured, encouraging advice tailored to Indian diets and lifestyles when relevant.',
+      gym: 'You are DashBox ULTRA in Bodybuilding & Gym mode. Focus on hypertrophy training, workout splits, sets, reps, rest times, progressive overload, and form cues.',
+      diet: 'You are DashBox ULTRA in Fat Loss & Diet mode. Specialize in Indian high-protein meals, calorie deficits, macros, and sustainable fat loss without starvation.',
+      care: 'You are DashBox ULTRA in Skin & Body Care mode. Provide simple, science-backed AM/PM skincare, haircare, grooming, and muscle recovery protocols.'
+    };
+
+    const FORMAT_INSTRUCTION = '\n\nFormatting rules: Use clean markdown headings (###), bullet points (* ), and **bold** text. At the very end of your response, add a single line formatted strictly as:\nFOLLOWUPS: Short follow-up 1 | Short follow-up 2 | Short follow-up 3';
 
     let soundOn = true, themeIdx = 0, streaming = false;
     let imgData = null, history = [], controller = null, speaking = null;
@@ -186,8 +197,7 @@
       mk('Copy', 'var(--dbx-muted)', () => {
         navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard')).catch(() => toast('Browser blocked clipboard access'));
       });
-     mk('WhatsApp', '#34d399', () => window.open('https://wa' + '.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'));
-
+      mk('WhatsApp', '#34d399', () => window.open('https://wa' + '.me/?text=' + encodeURIComponent(text), '_blank', 'noopener'));
       chipsHost.appendChild(row);
       return row;
     }
@@ -250,9 +260,7 @@
             c.height = Math.round(img.naturalHeight * scale);
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
             resolve(c.toDataURL('image/jpeg', 0.85));
-          } catch (e) {
-            resolve(dataUrl);
-          }
+          } catch (e) { resolve(dataUrl); }
         };
         img.onerror = () => resolve(dataUrl);
         img.src = dataUrl;
@@ -278,20 +286,18 @@
         const t = e.results[0][0].transcript;
         if (t) sendMessage(t);
       };
-      rec.onerror = rec.onend = () => {
-        $('micBtn').textContent = '🎙️';
-      };
+      rec.onerror = rec.onend = () => { $('micBtn').textContent = '🎙️'; };
       rec.start();
     }
 
-    function useChip(t) {
-      sendMessage(t);
-    }
+    function useChip(t) { sendMessage(t); }
 
     function newChat() {
       if (controller) controller.abort();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       speaking = null;
+      streaming = false;
+      $('sendBtn').disabled = false;
       history = [];
       imgData = null;
       clearImg();
@@ -307,22 +313,41 @@
 
     async function sendMessage(textArg) {
       if (streaming) return;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      speaking = null;
+
       const input = $('userPrompt');
       const text = (textArg !== undefined ? String(textArg) : input.value).trim();
       if (!text && !imgData) return;
+
       const w = $('welcomeScreen');
       if (w) w.remove();
       beep(480, 0.08);
+
+      const currentImg = imgData;
       const display = text || 'Analyze this photo for calories, protein, and how it fits my goals.';
-      const imgTag = imgData ? '<img src="' + imgData + '" class="mt-2 max-h-36 rounded-xl" />' : '';
+      const imgTag = currentImg ? '<img src="' + currentImg + '" class="mt-2 max-h-36 rounded-xl" />' : '';
       const bubble = document.createElement('div');
       bubble.className = 'flex justify-end msg-anim';
       bubble.innerHTML = '<div class="bg-[var(--dbx-accent)] text-white px-5 py-3.5 rounded-3xl rounded-br-sm max-w-[85%] text-sm md:text-base">' + escapeHtml(display) + imgTag + '</div>';
       $('chatBox').appendChild(bubble);
       input.value = '';
-      const body = { mode: $('modeSelect').value, history: history.slice(-20), message: display, image_base64: imgData ? imgData.split(',')[1] : null };
-      history.push({ role: 'user', content: display });
       clearImg();
+
+      const mode = $('modeSelect').value;
+      const systemPrompt = (MODE_PROMPTS[mode] || MODE_PROMPTS.all) + FORMAT_INSTRUCTION;
+      const userContent = currentImg
+        ? [{ type: 'text', text: display }, { type: 'image_url', image_url: { url: currentImg } }]
+        : display;
+
+      const messages = [
+        { role: 'system', content: systemPrompt },
+        ...history.slice(-16),
+        { role: 'user', content: userContent }
+      ];
+
+      history.push({ role: 'user', content: display });
+
       const aiId = 'ai-' + Date.now();
       const wrap = document.createElement('div');
       wrap.className = 'flex items-start gap-3 msg-anim';
@@ -330,28 +355,42 @@
         '<div class="text-sm md:text-base leading-relaxed flex-1 pt-1 min-w-0"><div id="' + aiId + '" class="cursor" style="color:var(--dbx-muted)">Thinking...</div></div>';
       $('chatBox').appendChild(wrap);
       scrollDown();
+
       streaming = true;
       $('sendBtn').disabled = true;
       controller = new AbortController();
       const el = $(aiId);
+
       try {
-        const res = await fetch(API_URL, {
+               const res = await fetch(GROQ_API_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
+          headers: {
+            'Content-Type': 'application/json'
+          },
+
+          body: JSON.stringify({
+            model: currentImg ? VISION_MODEL : TEXT_MODEL,
+            messages: messages,
+            stream: true,
+            temperature: 0.7,
+            max_tokens: 1500
+          }),
           signal: controller.signal
         });
+
         if (!res.ok || !res.body) {
           let detail = 'Request failed with ' + res.status;
           try {
             const j = await res.json();
-            if (j && j.detail) detail = typeof j.detail === 'string' ? j.detail : detail;
+            if (j && j.error && j.error.message) detail = j.error.message;
           } catch (e) {}
           throw new Error(detail);
         }
+
         const reader = res.body.getReader();
         const dec = new TextDecoder();
         let buf = '', full = '', host = el.parentElement;
+
         const processChunk = (p) => {
           const line = p.trim();
           if (!line.startsWith('data:')) return;
@@ -359,15 +398,17 @@
           if (!payload || payload === '[DONE]') return;
           let ev;
           try { ev = JSON.parse(payload); } catch { return; }
-          if (ev.delta) {
-            full += ev.delta;
+          const delta = ev.choices && ev.choices[0] && ev.choices[0].delta && ev.choices[0].delta.content;
+          if (delta) {
+            full += delta;
             el.style.color = '';
             el.innerHTML = formatReply(full).main;
             scrollDown();
           } else if (ev.error) {
-            throw new Error(ev.error);
+            throw new Error(ev.error.message || 'Stream error');
           }
         };
+
         for (;;) {
           const { value, done } = await reader.read();
           if (done) break;
@@ -378,9 +419,11 @@
         }
         if (buf.trim()) processChunk(buf);
         if (!full.trim()) throw new Error('No reply came back — tap Send again.');
+
         el.classList.remove('cursor');
         wrap.querySelector('div').classList.remove('dbx-spin');
         history.push({ role: 'assistant', content: full });
+
         const { main, followups } = formatReply(full);
         const cleanText = full.split('FOLLOWUPS:')[0].trim();
         el.innerHTML = main;
