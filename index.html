@@ -5,11 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DashBox ULTRA — AI Fitness, Diet & Body Care Coach</title>
   <meta name="description" content="DashBox ULTRA is an AI fitness, bodybuilding, Indian fat-loss diet, and daily skin & body care coach." />
-  <script>
-    const t = document.createElement('script');
-    t.src = 'https://cdn' + '.jsdelivr' + '.net/npm/@tailwindcss/browser@4';
-    document.head.appendChild(t);
-  </script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     [data-theme="ultra-dark"] { --dbx-bg:#131314; --dbx-panel:#1e1f20; --dbx-hover:#282a2c; --dbx-border:#282a2c; --dbx-text:#e3e3e3; --dbx-muted:#8e918f; --dbx-accent:#2563eb; --dbx-soft:#60a5fa; }
     [data-theme="midnight-neon"] { --dbx-bg:#0b0f19; --dbx-panel:#111827; --dbx-hover:#1b2740; --dbx-border:#1f2a44; --dbx-text:#e5ede6; --dbx-muted:#8a97a8; --dbx-accent:#10b981; --dbx-soft:#34d399; }
@@ -26,12 +22,12 @@
     .pill:hover { opacity: .8; }
   </style>
 </head>
-<body id="appBody" data-theme="ultra-dark" class="bg-[var(--dbx-bg)] text-[var(--dbx-text)] font-sans h-[100dvh] flex overflow-hidden transition-colors duration-300">
-  <div class="flex-1 flex flex-col h-[100dvh]">
+<body id="appBody" data-theme="ultra-dark" class="bg-[var(--dbx-bg)] text-[var(--dbx-text)] font-sans min-h-[100dvh] flex flex-col">
+  <div class="flex-1 flex flex-col h-[100dvh] max-h-[100dvh]">
     <header class="px-3 sm:px-4 py-3 flex items-center justify-between gap-2 border-b border-[var(--dbx-border)] shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-base sm:text-lg font-semibold whitespace-nowrap">DashBox <span class="text-xs text-[var(--dbx-soft)]">ULTRA</span></span>
-        <select id="modeSelect" data-testid="mode-select" title="Coach specialty" class="w-28 sm:w-44 text-xs px-2 py-1.5 rounded-full border border-[var(--dbx-border)] bg-[var(--dbx-panel)] text-[var(--dbx-soft)] focus:outline-none truncate">
+        <select id="modeSelect" title="Coach specialty" class="w-28 sm:w-44 text-xs px-2 py-1.5 rounded-full border border-[var(--dbx-border)] bg-[var(--dbx-panel)] text-[var(--dbx-soft)] focus:outline-none truncate">
           <option value="all">All-in-One Coach</option>
           <option value="gym">Bodybuilding & Gym</option>
           <option value="diet">Fat Loss & Diet</option>
@@ -39,12 +35,9 @@
         </select>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <a href="https://wa.me" class="text-xs bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600/30 px-2.5 py-1.5 rounded-full flex items-center gap-1">
-          <span>💬</span><span class="hidden sm:inline">WhatsApp AI</span>
-        </a>
-        <button id="soundBtn" type="button" onclick="toggleSound()" data-testid="sound-toggle" title="Sound on" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🔊</button>
-        <button type="button" onclick="cycleTheme()" data-testid="theme-toggle" title="Theme: Ultra Dark" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🎨</button>
-        <button type="button" onclick="newChat()" data-testid="new-chat-button" title="Start new chat" class="text-xs bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] px-2.5 py-1.5 rounded-full border border-[var(--dbx-border)]">+ New</button>
+        <button id="soundBtn" type="button" onclick="toggleSound()" title="Sound on" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🔊</button>
+        <button type="button" onclick="cycleTheme()" title="Theme: Ultra Dark" class="p-2 rounded-full bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] text-xs">🎨</button>
+        <button type="button" onclick="newChat()" title="Start new chat" class="text-xs bg-[var(--dbx-panel)] hover:bg-[var(--dbx-hover)] px-2.5 py-1.5 rounded-full border border-[var(--dbx-border)]">+ New</button>
       </div>
     </header>
     <main id="chatBox" class="flex-1 overflow-y-auto px-4 md:px-8 py-6 max-w-3xl w-full mx-auto space-y-5">
@@ -70,23 +63,24 @@
       </div>
     </main>
 
-    <footer class="px-4 pb-4 pt-2 shrink-0">
+    <footer class="px-4 pb-6 pt-2 shrink-0 relative z-50">
       <div class="max-w-3xl mx-auto">
         <div id="imgPreview" class="hidden mb-2 items-center gap-2 bg-[var(--dbx-panel)] px-3 py-1 rounded-full text-xs text-[var(--dbx-soft)] w-fit border border-[var(--dbx-border)]">
           <span id="imgName">Photo ready</span>
           <button type="button" onclick="clearImg()" class="text-red-400 font-bold">✕</button>
         </div>
-        <div class="bg-[var(--dbx-panel)] rounded-3xl px-3 py-2 border border-[var(--dbx-border)] flex items-center gap-1.5 shadow-lg">
+        <form onsubmit="event.preventDefault(); sendMessage();" class="bg-[var(--dbx-panel)] rounded-3xl px-3 py-2 border border-[var(--dbx-border)] flex items-center gap-1.5 shadow-lg">
           <label class="cursor-pointer w-9 h-9 rounded-full hover:bg-[var(--dbx-hover)] flex items-center justify-center text-base shrink-0" title="Camera or gallery">
             📷<input id="imgInput" type="file" accept="image/*" class="hidden" onchange="pickImg(event)" />
           </label>
           <button id="micBtn" type="button" onclick="startVoice()" class="w-9 h-9 rounded-full hover:bg-[var(--dbx-hover)] flex items-center justify-center text-base shrink-0" title="Voice input">🎙️</button>
-          <input id="userPrompt" data-testid="chat-input" onkeydown="if(event.key==='Enter'){ event.preventDefault(); sendMessage(); }" type="text" placeholder="Ask workout, diet, or snap a meal..." class="flex-1 min-w-0 bg-transparent placeholder-[var(--dbx-muted)] focus:outline-none text-sm md:text-base py-1.5 px-1" />
-          <button id="sendBtn" type="button" onclick="sendMessage()" data-testid="send-button" class="w-9 h-9 rounded-full bg-[var(--dbx-accent)] hover:opacity-90 text-white flex items-center justify-center shrink-0 transition active:scale-95">➤</button>
-        </div>
+          <input id="userPrompt" data-testid="chat-input" type="text" autocomplete="off" placeholder="Ask workout, diet, or snap a meal..." class="flex-1 min-w-0 bg-transparent placeholder-[var(--dbx-muted)] focus:outline-none text-sm md:text-base py-1.5 px-1" />
+          <button id="sendBtn" type="submit" data-testid="send-button" class="w-10 h-10 rounded-full bg-[var(--dbx-accent)] active:scale-95 text-white flex items-center justify-center shrink-0 cursor-pointer touch-manipulation">➤</button>
+        </form>
       </div>
     </footer>
   </div>
+
   <div id="toast"></div>
   <script>
     const GROQ_API_URL = '/api/chat';
@@ -94,10 +88,10 @@
     const VISION_MODEL = 'qwen/qwen3.8-27b';
 
     const MODE_PROMPTS = {
-      all: 'You are DashBox ULTRA, an elite all-in-one fitness, bodybuilding, Indian fat-loss nutrition, and daily skin & body care coach. Give actionable, structured, encouraging advice tailored to Indian diets and lifestyles when relevant.',
-      gym: 'You are DashBox ULTRA in Bodybuilding & Gym mode. Focus on hypertrophy training, workout splits, sets, reps, rest times, progressive overload, and form cues.',
-      diet: 'You are DashBox ULTRA in Fat Loss & Diet mode. Specialize in Indian high-protein meals, calorie deficits, macros, and sustainable fat loss without starvation.',
-      care: 'You are DashBox ULTRA in Skin & Body Care mode. Provide simple, science-backed AM/PM skincare, haircare, grooming, and muscle recovery protocols.'
+      all: 'You are DashBox ULTRA, an elite all-in-one fitness, bodybuilding, Indian fat-loss nutrition, and daily skin & body care coach. Give precise, science-backed, structured advice with exact sets, reps, rest times, and Indian macro calculations.',
+      gym: 'You are DashBox ULTRA in Bodybuilding & Gym mode. Focus on hypertrophy training, workout splits, exact sets, reps, rest times, progressive overload, and biomechanical form cues.',
+      diet: 'You are DashBox ULTRA in Fat Loss & Diet mode. Specialize in Indian high-protein meals with exact gram weights, calorie deficits, protein/carb/fat macros, and sustainable fat loss.',
+      care: 'You are DashBox ULTRA in Skin & Body Care mode. Provide clear, evidence-based AM/PM skincare, haircare, grooming, and muscle recovery protocols with active ingredient guidance.'
     };
 
     const FORMAT_INSTRUCTION = '\n\nFormatting rules: Use clean markdown headings (###), bullet points (* ), and **bold** text. At the very end of your response, add a single line formatted strictly as:\nFOLLOWUPS: Short follow-up 1 | Short follow-up 2 | Short follow-up 3';
@@ -149,6 +143,7 @@
       document.querySelector('[data-testid="theme-toggle"]').title = 'Theme: ' + themeNames[themes[themeIdx]];
       beep(700, 0.1);
     }
+
     function formatReply(raw) {
       const parts = raw.split('FOLLOWUPS:');
       const lines = parts[0].trim().split('\n').filter(l => l.trim() !== '');
@@ -309,6 +304,7 @@
       $('chatBox').appendChild(w);
       beep(700, 0.1);
     }
+
     async function sendMessage(textArg) {
       if (streaming) return;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -356,12 +352,12 @@
 
       streaming = true;
       $('sendBtn').disabled = true;
-      controller = new AbortController();
+      try { controller = new AbortController(); } catch (e) { controller = null; }
       const el = $(aiId);
 
-      // Automatically disable SSE streaming inside Instagram, WhatsApp & Facebook in-app browsers
       const isInApp = /Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent);
       const useStream = !isInApp;
+
       try {
         const res = await fetch(GROQ_API_URL, {
           method: 'POST',
@@ -370,10 +366,10 @@
             model: currentImg ? VISION_MODEL : TEXT_MODEL,
             messages: messages,
             stream: useStream,
-            temperature: 0.7,
+            temperature: 0.4,
             max_tokens: 1500
           }),
-          signal: controller.signal
+          signal: controller ? controller.signal : undefined
         });
 
         if (!res.ok) {
@@ -420,7 +416,6 @@
           }
           if (buf.trim()) processChunk(buf);
         } else {
-          // Non-streaming JSON fallback for Instagram & WhatsApp browsers
           const data = await res.json();
           full = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
           el.style.color = '';
