@@ -3,285 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DashBox ULTRA — Cosmic AI Fitness, Diet & Body Care Coach</title>
-  <meta name="description" content="DashBox ULTRA is an AI fitness, bodybuilding, Indian fat-loss diet, and daily skin & body care coach." />
-  <meta name="theme-color" content="#030014" />
-  <meta property="og:title" content="DashBox ULTRA — Cosmic AI Fitness Coach" />
-  <meta property="og:description" content="Your AI fitness, nutrition and body-care coach." />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <title>DashBox ULTRA — Cosmic AI Fitness Coach</title>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    }
-
-    /* ── Cosmic Galaxy Themes ── */
-    [data-theme="ultra-dark"] {
-      --dbx-bg: #030014;
-      --dbx-panel: rgba(15, 12, 41, 0.72);
-      --dbx-hover: rgba(38, 29, 92, 0.88);
-      --dbx-border: rgba(139, 92, 246, 0.38);
-      --dbx-text: #f8fafc;
-      --dbx-muted: #a5b4fc;
-      --dbx-accent: #7c3aed;
-      --dbx-soft: #38bdf8;
-      --dbx-nebula-1: #6d28d9;
-      --dbx-nebula-2: #0284c7;
-      --dbx-nebula-3: #db2777;
-      --dbx-grad: linear-gradient(135deg, #38bdf8 0%, #a855f7 50%, #ec4899 100%);
-    }
-    [data-theme="midnight-neon"] {
-      --dbx-bg: #020c0b;
-      --dbx-panel: rgba(6, 28, 26, 0.75);
-      --dbx-hover: rgba(14, 58, 53, 0.88);
-      --dbx-border: rgba(52, 211, 153, 0.38);
-      --dbx-text: #ecfdf5;
-      --dbx-muted: #6ee7b7;
-      --dbx-accent: #059669;
-      --dbx-soft: #2dd4bf;
-      --dbx-nebula-1: #047857;
-      --dbx-nebula-2: #0891b2;
-      --dbx-nebula-3: #65a30d;
-      --dbx-grad: linear-gradient(135deg, #2dd4bf 0%, #34d399 50%, #facc15 100%);
-    }
-    [data-theme="crimson-forge"] {
-      --dbx-bg: #0f0206;
-      --dbx-panel: rgba(34, 8, 18, 0.75);
-      --dbx-hover: rgba(66, 15, 34, 0.88);
-      --dbx-border: rgba(251, 113, 133, 0.38);
-      --dbx-text: #fff1f2;
-      --dbx-muted: #fda4af;
-      --dbx-accent: #e11d48;
-      --dbx-soft: #fb923c;
-      --dbx-nebula-1: #be123c;
-      --dbx-nebula-2: #ea580c;
-      --dbx-nebula-3: #9333ea;
-      --dbx-grad: linear-gradient(135deg, #fb7185 0%, #f97316 50%, #fde047 100%);
-    }
-
-    /* ── Galaxy Keyframe Animations ── */
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes nebulaDrift {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(30px, -25px) scale(1.08); }
-      66% { transform: translate(-25px, 20px) scale(0.95); }
-    }
-    @keyframes starTwinkle {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 0.95; }
-    }
-    @keyframes shootingStar {
-      0% { transform: translateX(0) translateY(0) rotate(-35deg); opacity: 0; }
-      8% { opacity: 1; }
-      65% { opacity: 1; }
-      100% { transform: translateX(-600px) translateY(420px) rotate(-35deg); opacity: 0; }
-    }
-    @keyframes cosmicGradient {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    @keyframes haloPulse {
-      0%, 100% { box-shadow: 0 0 18px rgba(168, 85, 247, 0.45); }
-      50% { box-shadow: 0 0 34px rgba(236, 72, 153, 0.7); }
-    }
-    @keyframes orbitSpin { to { transform: rotate(360deg); } }
-    @keyframes pingDot {
-      0% { transform: scale(1); opacity: 0.9; }
-      100% { transform: scale(2.4); opacity: 0; }
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    [data-theme="ultra-dark"] { --bg: #030014; --panel: rgba(16, 12, 44, 0.78); --hover: rgba(38, 28, 94, 0.92); --border: rgba(139, 92, 246, 0.45); --text: #f8fafc; --muted: #a5b4fc; --soft: #38bdf8; --n1: #6d28d9; --n2: #0284c7; --n3: #db2777; --grad: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899); }
+    [data-theme="midnight-neon"] { --bg: #020c0b; --panel: rgba(6, 28, 26, 0.8); --hover: rgba(14, 58, 53, 0.92); --border: rgba(52, 211, 153, 0.45); --text: #ecfdf5; --muted: #6ee7b7; --soft: #2dd4bf; --n1: #047857; --n2: #0891b2; --n3: #65a30d; --grad: linear-gradient(135deg, #2dd4bf, #34d399, #facc15); }
+    [data-theme="crimson-forge"] { --bg: #0f0206; --panel: rgba(34, 8, 18, 0.8); --hover: rgba(66, 15, 34, 0.92); --border: rgba(251, 113, 133, 0.45); --text: #fff1f2; --muted: #fda4af; --soft: #fb923c; --n1: #be123c; --n2: #ea580c; --n3: #9333ea; --grad: linear-gradient(135deg, #fb7185, #f97316, #fde047); }
+    @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(25px, -20px) scale(1.06); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.95; } }
+    @keyframes meteor { 0% { transform: translate(0, 0) rotate(-35deg); opacity: 0; } 10% { opacity: 1; } 65% { opacity: 1; } 100% { transform: translate(-600px, 420px) rotate(-35deg); opacity: 0; } }
+    @keyframes gradShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
     @keyframes blink { 50% { opacity: 0; } }
-
-    .msg-anim { animation: popIn .35s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .cursor::after { content: '▍'; color: var(--dbx-soft); animation: blink 1s infinite; }
-    .dbx-spin { animation: orbitSpin 3.5s linear infinite; }
-        body {
-      background: var(--dbx-bg); color: var(--dbx-text);
-      min-height: 100dvh; display: flex; flex-direction: column;
-      overflow: hidden; position: relative; transition: background 0.4s ease;
-    }
-    .starfield {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-        radial-gradient(1px 1px at 28% 42%, #bae6fd, transparent),
-        radial-gradient(2px 2px at 45% 15%, #e9d5ff, transparent),
-        radial-gradient(1.5px 1.5px at 84% 12%, #fbcfe8, transparent),
-        radial-gradient(2px 2px at 54% 68%, #7dd3fc, transparent);
-      background-size: 360px 360px;
-      animation: starTwinkle 4.5s ease-in-out infinite alternate;
-    }
-    .meteor {
-      position: fixed; top: 7%; right: 10%; width: 110px; height: 2px;
-      background: linear-gradient(90deg, #fff, rgba(56, 189, 248, 0.65), transparent);
-      border-radius: 9999px; pointer-events: none; z-index: 0; opacity: 0;
-      animation: shootingStar 8s ease-in-out infinite 1.5s;
-    }
-    .nebula {
-      position: fixed; border-radius: 9999px; filter: blur(95px);
-      opacity: 0.36; pointer-events: none; z-index: 0;
-      animation: nebulaDrift 15s ease-in-out infinite;
-    }
-    .nebula-1 { width: 320px; height: 320px; top: -70px; left: -60px; background: var(--dbx-nebula-1); }
-    .nebula-2 { width: 360px; height: 360px; top: 32%; right: -90px; background: var(--dbx-nebula-2); animation-delay: -5s; }
-    .nebula-3 { width: 290px; height: 290px; bottom: -60px; left: 22%; background: var(--dbx-nebula-3); animation-delay: -9s; }
-    .app-shell { flex: 1; display: flex; flex-direction: column; height: 100dvh; position: relative; z-index: 10; }
-    .cosmic-glass {
-      background: var(--dbx-panel); backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid var(--dbx-border); box-shadow: 0 8px 32px rgba(0,0,0,0.45);
-    }
-    .top-header { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-left: 0; border-right: 0; border-top: 0; flex-shrink: 0; }
-    .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .logo-icon { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 15px; flex-shrink: 0; }
-    .brand-title { font-size: 17px; font-weight: 800; white-space: nowrap; }
-    .ultra-badge { font-size: 10px; font-weight: 800; letter-spacing: 0.8px; padding: 2px 8px; border-radius: 9999px; color: #fff; }
-    .mode-select { width: 145px; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 9999px; border: 1px solid var(--dbx-border); background: var(--dbx-hover); color: var(--dbx-soft); outline: none; cursor: pointer; }
-    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .icon-btn { width: 32px; height: 32px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--dbx-text); cursor: pointer; transition: transform 0.15s ease; }
-    .icon-btn:hover { background: var(--dbx-hover); transform: scale(1.08); }
-    .new-btn { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 9999px; color: var(--dbx-text); cursor: pointer; transition: transform 0.15s ease; }
-    .new-btn:hover { background: var(--dbx-hover); transform: scale(1.04); }
-    .cosmic-btn { background: var(--dbx-grad); background-size: 220% 220%; animation: cosmicGradient 4s ease infinite, haloPulse 3s ease-in-out infinite; }
-    .cosmic-text { background: var(--dbx-grad); background-size: 220% 220%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cosmicGradient 5s ease infinite; }
-    .chat-box { flex: 1; overflow-y: auto; padding: 24px 16px; max-width: 780px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-    .welcome-wrap { padding: 16px 0; display: flex; flex-direction: column; gap: 22px; }
-    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 9999px; width: fit-content; font-size: 12px; font-weight: 600; color: var(--dbx-soft); }
-    .ping-wrap { position: relative; width: 8px; height: 8px; display: inline-flex; }
-    .ping-ring { position: absolute; inset: 0; border-radius: 9999px; background: #34d399; animation: pingDot 1.6s infinite; }
-    .ping-core { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: #10b981; }
-    .hero-title { font-size: clamp(32px, 6vw, 54px); font-weight: 800; line-height: 1.1; letter-spacing: -1px; }
-    .hero-sub { font-size: clamp(15px, 2.5vw, 19px); color: var(--dbx-muted); max-width: 560px; line-height: 1.5; margin-top: 8px; }
-    .chip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .galaxy-card { padding: 18px; border-radius: 20px; text-align: left; color: var(--dbx-text); cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
-    .galaxy-card:hover { transform: translateY(-5px) scale(1.015); border-color: var(--dbx-soft); box-shadow: 0 16px 32px -8px rgba(124, 58, 237, 0.45); }
-    .card-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; color: #fff; }
-    .icon-gym { background: linear-gradient(135deg, #3b82f6, #6366f1); }
-    .icon-diet { background: linear-gradient(135deg, #10b981, #0d9488); }
-    .icon-care { background: linear-gradient(135deg, #ec4899, #f43f5e); }
-    .card-title { font-size: 15px; font-weight: 700; }
-    .card-desc { font-size: 12px; color: var(--dbx-muted); margin-top: 4px; }
-    .user-row { display: flex; justify-content: flex-end; }
-    .user-bubble { background: var(--dbx-grad); background-size: 200% 200%; animation: cosmicGradient 6s ease infinite; color: #fff; padding: 14px 18px; border-radius: 22px 22px 4px 22px; max-width: 85%; font-size: 15px; line-height: 1.5; box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3); word-break: break-word; }
-    .user-img { margin-top: 10px; max-height: 150px; border-radius: 12px; display: block; }
-    .ai-row { display: flex; align-items: flex-start; gap: 12px; }
-    .ai-avatar { width: 30px; height: 30px; border-radius: 9999px; background: var(--dbx-grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 2px; box-shadow: 0 0 16px rgba(56, 189, 248, 0.4); }
-    .ai-body { flex: 1; min-width: 0; font-size: 15px; line-height: 1.65; background: var(--dbx-panel); backdrop-filter: blur(16px); border: 1px solid var(--dbx-border); padding: 14px 18px; border-radius: 4px 22px 22px 22px; }
-    .reply-h { font-size: 16px; font-weight: 700; color: var(--dbx-soft); margin: 10px 0 4px; }
-    .reply-li { margin: 4px 0 4px 10px; display: flex; gap: 8px; }
-    .reply-p { margin: 6px 0; }
-    .followup-wrap, .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .followup-btn { font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 9999px; border: 1px solid var(--dbx-border); background: var(--dbx-hover); color: var(--dbx-soft); cursor: pointer; transition: transform 0.15s ease; }
-    .followup-btn:hover { transform: translateY(-2px); border-color: var(--dbx-soft); }
-    .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 9999px; background: rgba(255,255,255,0.06); border: 1px solid var(--dbx-border); padding: 5px 12px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
-    .pill:hover { transform: translateY(-1px); border-color: var(--dbx-soft); }
-    .footer-bar { padding: 8px 16px 20px; flex-shrink: 0; position: relative; z-index: 50; }
-    .footer-inner { max-width: 780px; margin: 0 auto; }
-    .img-preview { display: none; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 9999px; width: fit-content; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--dbx-soft); }
-    .img-preview.active { display: inline-flex; }
-    .clear-img-btn { backgrou<body id="appBody" data-theme="ultra-dark">
-  <div class="starfield"></div>
+    .msg-anim { animation: popIn .32s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .cursor::after { content: '▍'; color: var(--soft); animation: blink 1s infinite; }
+    .dbx-spin { animation: spin 3.5s linear infinite; }
+    body { background: var(--bg); color: var(--text); min-height: 100dvh; display: flex; flex-direction: column; overflow: hidden; position: relative; transition: background 0.4s; }
+    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(1.5px 1.5px at 15% 20%, #fff, transparent), radial-gradient(1px 1px at 35% 45%, #bae6fd, transparent), radial-gradient(2px 2px at 55% 15%, #e9d5ff, transparent), radial-gradient(1.5px 1.5px at 80% 30%, #fbcfe8, transparent), radial-gradient(2px 2px at 65% 75%, #7dd3fc, transparent); background-size: 340px 340px; animation: twinkle 4s ease-in-out infinite alternate; }
+    .meteor { position: fixed; top: 8%; right: 12%; width: 110px; height: 2px; background: linear-gradient(90deg, #fff, rgba(56,189,248,0.6), transparent); border-radius: 99px; pointer-events: none; z-index: 0; opacity: 0; animation: meteor 8s ease-in-out infinite 1.5s; }
+    .nebula { position: fixed; border-radius: 9999px; filter: blur(90px); opacity: 0.35; pointer-events: none; z-index: 0; animation: drift 14s ease-in-out infinite; }
+    .n1 { width: 300px; height: 300px; top: -60px; left: -50px; background: var(--n1); }
+    .n2 { width: 340px; height: 340px; top: 35%; right: -80px; background: var(--n2); animation-delay: -5s; }
+    .n3 { width: 280px; height: 280px; bottom: -50px; left: 20%; background: var(--n3); animation-delay: -9s; }
+    .shell { flex: 1; display: flex; flex-direction: column; height: 100dvh; position: relative; z-index: 10; }
+    .glass { background: var(--panel); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(0,0,0,0.45); }
+    .grad-btn { background: var(--grad); background-size: 200% 200%; animation: gradShift 4s ease infinite; }
+    .grad-text { background: var(--grad); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradShift 5s ease infinite; }
+    header { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-left: 0; border-right: 0; border-top: 0; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .logo { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+    .badge { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; color: #fff; }
+    select { width: 140px; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--border); background: var(--hover); color: var(--soft); outline: none; cursor: pointer; }
+    .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .ibtn { width: 32px; height: 32px; border-radius: 99px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--text); cursor: pointer; transition: 0.15s; }
+    .ibtn:hover, .nbtn:hover { background: var(--hover); transform: scale(1.06); }
+    .nbtn { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 99px; color: var(--text); cursor: pointer; transition: 0.15s; }
+    main { flex: 1; overflow-y: auto; padding: 22px 16px; max-width: 780px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .welcome { padding: 12px 0; display: flex; flex-direction: column; gap: 20px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; width: fit-content; font-size: 12px; font-weight: 600; color: var(--soft); }
+    .dot-w { position: relative; width: 8px; height: 8px; display: inline-flex; }
+    .dot-r { position: absolute; inset: 0; border-radius: 99px; background: #34d399; animation: ping 1.6s infinite; }
+    .dot-c { position: relative; width: 8px; height: 8px; border-radius: 99px; background: #10b981; }
+    h1 { font-size: clamp(32px, 6vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -1px; }
+    .sub { font-size: clamp(15px, 2.5vw, 18px); color: var(--muted); max-width: 550px; line-height: 1.5; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card { padding: 18px; border-radius: 20px; text-align: left; color: var(--text); cursor: pointer; transition: 0.25s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--soft); box-shadow: 0 14px 28px -8px rgba(124, 58, 237, 0.45); }
+    .cicon { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 10px; color: #fff; }
+    .u-row { display: flex; justify-content: flex-end; }
+    .u-bub { color: #fff; padding: 13px 17px; border-radius: 20px 20px 4px 20px; max-width: 85%; font-size: 15px; line-height: 1.5; word-break: break-word; }
+    .u-img { margin-top: 8px; max-height: 145px; border-radius: 12px; display: block; }
+    .a-row { display: flex; align-items: flex-start; gap: 11px; }
+    .a-av { width: 28px; height: 28px; border-radius: 99px; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+    .a-body { flex: 1; min-width: 0; font-size: 15px; line-height: 1.65; padding: 14px 18px; border-radius: 4px 20px 20px 20px; }
+    .rh { font-size: 16px; font-weight: 700; color: var(--soft); margin: 10px 0 4px; }
+    .rli { margin: 4px 0 4px 10px; display: flex; gap: 8px; }
+    .rp { margin: 6px 0; }
+    .fwrap, .arow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .fbtn { font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 99px; border: 1px solid var(--border); background: var(--hover); color: var(--soft); cursor: pointer; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 99px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 5px 12px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    footer { padding: 8px 16px 18px; flex-shrink: 0; position: relative; z-index: 50; }
+    .f-in { max-width: 780px; margin: 0 auto; }
+    .iprev { display: none; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 99px; width: fit-content; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--soft); }
+    .iprev.on { display: inline-flex; }
+    form { border-radius: 28px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+    .tbtn { width: 36px; height: 36px; border-radius: 99px; background: transparent; border: none; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .tbtn:hover { background: var(--hover); }
+    input[type="text"] { flex: 1; min-width: 0; background: transparent; border: none; color: var(--text); font-size: 15px; outline: none; padding: 6px 4px; }
+    .sbtn { width: 40px; height: 40px; border-radius: 99px; border: none; color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .sbtn:disabled { opacity: 0.5; }
+    .toast-box { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%) translateY(20px); background: rgba(15,12,41,0.95); color: #fff; font-size: 12px; font-weight: 600; padding: 9px 18px; border-radius: 99px; opacity: 0; pointer-events: none; transition: .25s; z-index: 60; border: 1px solid var(--soft); }
+    .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+  <body id="appBody" data-theme="ultra-dark">
+  <div class="stars"></div>
   <div class="meteor"></div>
-  <div class="nebula nebula-1"></div>
-  <div class="nebula nebula-2"></div>
-  <div class="nebula nebula-3"></div>
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
 
-  <div class="app-shell">
-    <header class="top-header cosmic-glass">
-      <div class="brand-group">
-        <div class="logo-icon cosmic-btn">⚡</div>
-        <span class="brand-title">DashBox</span>
-        <span class="ultra-badge cosmic-btn">ULTRA</span>
-        <select id="modeSelect" title="Coach specialty" class="mode-select">
+  <div class="shell">
+    <header class="glass">
+      <div class="brand">
+        <div class="logo grad-btn">⚡</div>
+        <strong style="font-size:17px">DashBox</strong>
+        <span class="badge grad-btn">ULTRA</span>
+        <select id="modeSelect" title="Coach specialty">
           <option value="all">✨ All-in-One Coach</option>
-          <option value="gym">💪 Bodybuilding & Gym</option>
-          <option value="diet">🥗 Fat Loss & Diet</option>
-          <option value="care">🧴 Skin & Body Care</option>
+          <option value="gym">💪 Bodybuilding &amp; Gym</option>
+          <option value="diet">🥗 Fat Loss &amp; Diet</option>
+          <option value="care">🧴 Skin &amp; Body Care</option>
         </select>
       </div>
-      <div class="nav-actions">
-        <button id="soundBtn" type="button" onclick="toggleSound()" title="Sound on" class="icon-btn cosmic-glass">🔊</button>
-        <button id="themeBtn" type="button" onclick="cycleTheme()" title="Theme: Andromeda Galaxy" class="icon-btn cosmic-glass">🎨</button>
-        <button type="button" onclick="shareWebsite()" title="Share DashBox ULTRA" class="icon-btn cosmic-glass">↗️</button>
-        <button type="button" onclick="newChat()" title="Start new chat" class="new-btn cosmic-glass">+ New</button>
+      <div class="actions">
+        <button id="soundBtn" type="button" onclick="toggleSound()" class="ibtn glass" title="Sound on">🔊</button>
+        <button id="themeBtn" type="button" onclick="cycleTheme()" class="ibtn glass" title="Theme">🎨</button>
+        <button type="button" onclick="shareWebsite()" class="ibtn glass" title="Share">↗️</button>
+        <button type="button" onclick="newChat()" class="nbtn glass">+ New</button>
       </div>
     </header>
 
-    <main id="chatBox" class="chat-box">
-      <div id="welcomeScreen" class="welcome-wrap msg-anim">
-        <div class="status-pill cosmic-glass">
-          <span class="ping-wrap"><span class="ping-ring"></span><span class="ping-core"></span></span>
-          <span>Cosmic AI Coach Online • Macros, Splits & Meal Vision</span>
+    <main id="chatBox">
+      <div id="welcomeScreen" class="welcome msg-anim">
+        <div class="status glass">
+          <span class="dot-w"><span class="dot-r"></span><span class="dot-c"></span></span>
+          <span>Cosmic AI Coach Online • Splits, Macros &amp; Meal Vision</span>
         </div>
-
         <div>
-          <h1 class="hero-title cosmic-text">Hello, Athlete.</h1>
-          <p class="hero-sub">What are we sculpting today? Pick a protocol below, ask anything, or snap a photo of your meal.</p>
+          <h1 class="grad-text">Hello, Athlete.</h1>
+          <p class="sub">What are we sculpting today? Pick a protocol below, ask anything, or snap a photo of your meal.</p>
         </div>
-
-        <div class="chip-grid">
-          <button type="button" onclick="useChip('Build a 4-day bodybuilding workout split with sets, reps and rest times')" data-testid="welcome-chip-split" class="galaxy-card cosmic-glass">
-            <div class="card-icon icon-gym">💪</div>
-            <div class="card-title">4-Day Muscle Split</div>
-            <div class="card-desc">Hypertrophy push/pull/legs protocol</div>
+        <div class="grid">
+          <button type="button" onclick="useChip('Build a 4-day bodybuilding workout split with sets, reps and rest times')" class="card glass">
+            <div class="cicon" style="background:linear-gradient(135deg,#3b82f6,#6366f1)">💪</div>
+            <div style="font-size:15px;font-weight:700">4-Day Muscle Split</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Hypertrophy push/pull/legs protocol</div>
           </button>
-
-          <button type="button" onclick="useChip('High-protein Indian fat loss diet chart under 1800 kcal')" data-testid="welcome-chip-diet" class="galaxy-card cosmic-glass">
-            <div class="card-icon icon-diet">🥗</div>
-            <div class="card-title">Indian Fat Loss Diet</div>
-            <div class="card-desc">High-protein meals under 1800 kcal</div>
+          <button type="button" onclick="useChip('High-protein Indian fat loss diet chart under 1800 kcal')" class="card glass">
+            <div class="cicon" style="background:linear-gradient(135deg,#10b981,#0d9488)">🥗</div>
+            <div style="font-size:15px;font-weight:700">Indian Fat Loss Diet</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">High-protein meals under 1800 kcal</div>
           </button>
-
-          <button type="button" onclick="useChip('Simple morning and night skin and body care routine')" data-testid="welcome-chip-care" class="galaxy-card cosmic-glass">
-            <div class="card-icon icon-care">✨</div>
-            <div class="card-title">Daily Body Care</div>
-            <div class="card-desc">Skin, hair & recovery routine</div>
+          <button type="button" onclick="useChip('Simple morning and night skin and body care routine')" class="card glass">
+            <div class="cicon" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">✨</div>
+            <div style="font-size:15px;font-weight:700">Daily Body Care</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">Skin, hair &amp; recovery routine</div>
           </button>
         </div>
       </div>
     </main>
 
-    <footer class="footer-bar">
-      <div class="footer-inner">
-        <div id="imgPreview" class="img-preview cosmic-glass msg-anim">
+    <footer>
+      <div class="f-in">
+        <div id="imgPreview" class="iprev glass msg-anim">
           <span id="imgName">Photo ready</span>
-          <button type="button" onclick="clearImg()" class="clear-img-btn">✕</button>
+          <button type="button" onclick="clearImg()" style="background:none;border:none;color:#fb7185;font-weight:800;cursor:pointer">✕</button>
         </div>
-        <form onsubmit="event.preventDefault(); sendMessage();" class="input-form cosmic-glass">
-          <label class="tool-btn" title="Camera or gallery">
-            📷<input id="imgInput" type="file" accept="image/*" class="hidden" onchange="pickImg(event)" />
-          </label>
-          <button id="micBtn" type="button" onclick="startVoice()" class="tool-btn" title="Voice input">🎙️</button>
-          <input id="userPrompt" data-testid="chat-input" type="text" autocomplete="off" placeholder="Ask workout, diet, or snap a meal..." class="chat-input" />
-          <button id="sendBtn" type="submit" data-testid="send-button" class="send-btn cosmic-btn">➤</button>
+        <form onsubmit="event.preventDefault(); sendMessage();" class="glass">
+          <label class="tbtn" title="Camera or gallery">📷<input id="imgInput" type="file" accept="image/*" class="hidden" onchange="pickImg(event)" /></label>
+          <button id="micBtn" type="button" onclick="startVoice()" class="tbtn" title="Voice input">🎙️</button>
+          <input id="userPrompt" type="text" autocomplete="off" placeholder="Ask workout, diet, or snap a meal..." />
+          <button id="sendBtn" type="submit" class="sbtn grad-btn">➤</button>
         </form>
       </div>
     </footer>
   </div>
-
-  <div id="toast"></div>
-nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
-    .input-form { border-radius: 28px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
-    .input-form:focus-within { border-color: var(--dbx-soft); }
-    .tool-btn { width: 36px; height: 36px; border-radius: 9999px; background: transparent; border: none; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    .tool-btn:hover { background: var(--dbx-hover); }
-    .chat-input { flex: 1; min-width: 0; background: transparent; border: none; color: var(--dbx-text); font-size: 15px; outline: none; padding: 6px 4px; }
-    .chat-input::placeholder { color: var(--dbx-muted); opacity: 0.75; }
-    .send-btn { width: 40px; height: 40px; border-radius: 9999px; border: none; color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    .send-btn:active { transform: scale(0.92); }
-    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    #toast { position: fixed; left: 50%; bottom: 98px; transform: translateX(-50%) translateY(20px); background: rgba(15,12,41,0.94); backdrop-filter: blur(12px); color: #fff; font-size: 12px; font-weight: 600; padding: 9px 18px; border-radius: 9999px; opacity: 0; pointer-events: none; transition: all .25s ease; z-index: 60; border: 1px solid var(--dbx-soft); }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .hidden { display: none !important; }
-  </style>
-</head>
-    <script>
+  <div id="toast" class="toast-box"></div>
+  <script>
     const GROQ_API_URL = '/api/chat';
     const TEXT_MODEL = 'openai/gpt-oss-120b';
     const VISION_MODEL = 'qwen/qwen3.8-27b';
@@ -303,9 +175,7 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
     const themeNames = { 'ultra-dark': 'Andromeda Galaxy', 'midnight-neon': 'Supernova Emerald', 'crimson-forge': 'Solar Flare' };
     const $ = (id) => document.getElementById(id);
 
-    function escapeHtml(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
+    function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
     function toast(msg) {
       const t = $('toast');
@@ -325,10 +195,8 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
         osc.frequency.value = freq;
         gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch (_) {}
     }
 
@@ -342,8 +210,6 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
     function cycleTheme() {
       themeIdx = (themeIdx + 1) % themes.length;
       $('appBody').dataset.theme = themes[themeIdx];
-      const themeButton = $('themeBtn');
-      if (themeButton) themeButton.title = 'Theme: ' + themeNames[themes[themeIdx]];
       toast('Theme: ' + themeNames[themes[themeIdx]]);
       beep(700, 0.1);
     }
@@ -354,110 +220,74 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
       const main = lines.map(line => {
         const trimmed = line.trim();
         let s = escapeHtml(trimmed);
-        s = s.replace(/\*\*(.+?)\*\*/g, '<strong style="color:var(--dbx-soft);font-weight:700">$1</strong>');
-        s = s.replace(/(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)/g, '<em style="font-style:italic">$1</em>');
-        if (/^#{1,6}\s/.test(trimmed)) {
-          return '<div class="reply-h">' + s.replace(/^#{1,6}\s/, '') + '</div>';
-        }
-        if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) {
-          return '<div class="reply-li"><span style="color:var(--dbx-soft)">✦</span><span>' + s.slice(2) + '</span></div>';
-        }
+        s = s.replace(/\*\*(.+?)\*\*/g, '<strong style="color:var(--soft);font-weight:700">$1</strong>');
+        s = s.replace(/(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)/g, '<em>$1</em>');
+        if (/^#{1,6}\s/.test(trimmed)) return '<div class="rh">' + s.replace(/^#{1,6}\s/, '') + '</div>';
+        if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) return '<div class="rli"><span style="color:var(--soft)">✦</span><span>' + s.slice(2) + '</span></div>';
         if (/^\d+\.\s/.test(trimmed)) {
           const num = trimmed.match(/^\d+\./)[0];
-          return '<div class="reply-li"><span style="color:var(--dbx-soft);font-weight:700">' + num + '</span><span>' + s.replace(/^\d+\.\s/, '') + '</span></div>';
+          return '<div class="rli"><span style="color:var(--soft);font-weight:700">' + num + '</span><span>' + s.replace(/^\d+\.\s/, '') + '</span></div>';
         }
-        return '<div class="reply-p">' + s + '</div>';
+        return '<div class="rp">' + s + '</div>';
       }).join('');
       const followups = parts[1] ? parts[1].split('|').map(s => s.trim()).filter(Boolean).slice(0, 3) : [];
       return { main, followups };
     }
 
-    function scrollDown() {
-      const b = $('chatBox');
-      if (b) b.scrollTop = b.scrollHeight;
-    }
+    function scrollDown() { const b = $('chatBox'); if (b) b.scrollTop = b.scrollHeight; }
 
     function makeActionRow(text, chipsHost) {
       const row = document.createElement('div');
-      row.className = 'action-row';
+      row.className = 'arow';
       const mk = (label, color, fn) => {
         const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'pill';
-        b.style.color = color;
-        b.textContent = label;
-        b.onclick = fn;
+        b.type = 'button'; b.className = 'pill'; b.style.color = color; b.textContent = label; b.onclick = fn;
         row.appendChild(b);
       };
-      mk('🔈 Listen', 'var(--dbx-soft)', () => toggleSpeak(text));
-      mk('Copy', 'var(--dbx-muted)', () => {
+      mk('🔈 Listen', 'var(--soft)', () => toggleSpeak(text));
+      mk('Copy', 'var(--muted)', () => {
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text)
-            .then(() => toast('Copied to clipboard'))
-            .catch(() => window.prompt('Copy this text:', text));
-        } else {
-          window.prompt('Copy this text:', text);
-        }
+          navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard')).catch(() => window.prompt('Copy:', text));
+        } else window.prompt('Copy:', text);
       });
       mk('WhatsApp', '#34d399', () => shareOnWhatsApp(text));
       chipsHost.appendChild(row);
     }
 
     async function shareWebsite() {
-      const shareData = { title: 'DashBox ULTRA — Cosmic AI Fitness Coach', text: 'Try DashBox ULTRA:', url: window.location.href };
-      try {
-        if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
-          await navigator.share(shareData);
-          return;
-        }
-      } catch (error) {
-        if (error?.name === 'AbortError') return;
-      }
-      const link = window.location.href;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(link);
-          toast('Link copied to clipboard');
-          return;
-        }
-      } catch (_) {}
-      window.prompt('Copy your DashBox ULTRA link:', link);
+      const shareData = { title: 'DashBox ULTRA', text: 'Try DashBox ULTRA:', url: window.location.href };
+      try { if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) { await navigator.share(shareData); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(window.location.href); toast('Link copied!'); return; } } catch (_) {}
+      window.prompt('Copy link:', window.location.href);
     }
 
     function shareOnWhatsApp(text) {
-      const safeText = text && text.length > 1500 ? text.slice(0, 1500) + '...' : text;
-      const message = (safeText ? safeText + '\n\n' : '') + 'Try DashBox ULTRA: ' + window.location.href;
-      window.open('https://' + 'wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+      const safe = text && text.length > 1500 ? text.slice(0, 1500) + '...' : text;
+      const msg = (safe ? safe + '\n\n' : '') + 'Try DashBox ULTRA: ' + window.location.href;
+      window.open('https://' + 'wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
     }
 
     function toggleSpeak(text) {
-      if (!('speechSynthesis' in window)) return toast('Voice playback is not supported in this browser.');
+      if (!('speechSynthesis' in window)) return toast('Voice playback not supported.');
       const wasSame = speakingText === text && window.speechSynthesis.speaking;
-      window.speechSynthesis.cancel();
-      speaking = null;
-      speakingText = null;
+      window.speechSynthesis.cancel(); speaking = null; speakingText = null;
       if (wasSame) return;
-
       const clean = text.replace(/[*#•✦|]/g, ' ').trim();
       if (!clean) return;
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = 'en-IN';
       u.onend = u.onerror = () => { speaking = null; speakingText = null; };
-      speaking = u;
-      speakingText = text;
+      speaking = u; speakingText = text;
       window.speechSynthesis.speak(u);
     }
 
     function addFollowups(list, host) {
       if (!Array.isArray(list) || !list.length) return;
       const wrap = document.createElement('div');
-      wrap.className = 'followup-wrap';
+      wrap.className = 'fwrap';
       list.forEach(f => {
         const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'followup-btn';
-        b.textContent = f;
-        b.onclick = () => sendMessage(f);
+        b.type = 'button'; b.className = 'fbtn'; b.textContent = f; b.onclick = () => sendMessage(f);
         wrap.appendChild(b);
       });
       host.appendChild(wrap);
@@ -467,15 +297,10 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
       const f = e.target?.files?.[0];
       if (e.target) e.target.value = '';
       if (!f) return;
-      if (!f.type.startsWith('image/')) return toast('That file is not an image.');
-
+      if (!f.type.startsWith('image/')) return toast('Not an image.');
       const r = new FileReader();
-      r.onload = async () => {
-        imgData = await downscale(String(r.result));
-        $('imgName').textContent = '📷 ' + f.name;
-        $('imgPreview').classList.add('active');
-      };
-      r.onerror = () => toast('Could not read that image.');
+      r.onload = async () => { imgData = await downscale(String(r.result)); $('imgName').textContent = '📷 ' + f.name; $('imgPreview').classList.add('on'); };
+      r.onerror = () => toast('Could not read image.');
       r.readAsDataURL(f);
     }
 
@@ -489,8 +314,7 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
             const scale = Math.min(1, 1280 / maxDim);
             if (scale === 1 && dataUrl.length < 2000000) return resolve(dataUrl);
             const c = document.createElement('canvas');
-            c.width = Math.round(img.naturalWidth * scale);
-            c.height = Math.round(img.naturalHeight * scale);
+            c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
             resolve(c.toDataURL('image/jpeg', 0.85));
           } catch (_) { resolve(dataUrl); }
@@ -500,69 +324,22 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
       });
     }
 
-    function clearImg() {
-      imgData = null;
-      if ($('imgInput')) $('imgInput').value = '';
-      if ($('imgPreview')) $('imgPreview').classList.remove('active');
-    }
+    function clearImg() { imgData = null; if ($('imgInput')) $('imgInput').value = ''; if ($('imgPreview')) $('imgPreview').classList.remove('on'); }
+
     function startVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return toast('Voice input is not supported in this browser.');
-
-      if (activeRecognition) {
-        try { activeRecognition.stop(); } catch (_) {}
-        activeRecognition = null;
-        $('micBtn').textContent = '🎙️';
-        return;
-      }
-
+      if (!SR) return toast('Voice input not supported.');
+      if (activeRecognition) { try { activeRecognition.stop(); } catch (_) {} activeRecognition = null; $('micBtn').textContent = '🎙️'; return; }
       try {
-        const rec = new SR();
-        rec.lang = 'en-IN';
-        rec.interimResults = false;
-        rec.maxAlternatives = 1;
-        activeRecognition = rec;
-        $('micBtn').textContent = '🔴';
-        beep(520, 0.12);
-
-        rec.onresult = e => {
-          const t = e.results?.[0]?.[0]?.transcript;
-          if (t) sendMessage(t);
-        };
-        rec.onerror = e => {
-          if (e.error !== 'aborted') toast('Voice input error — try again.');
-        };
-        rec.onend = () => {
-          activeRecognition = null;
-          $('micBtn').textContent = '🎙️';
-        };
-        rec.start();
-      } catch (_) {
-        activeRecognition = null;
-        $('micBtn').textContent = '🎙️';
-        toast('Could not start microphone.');
-      }
-    }
-
-    function useChip(t) { sendMessage(t); }
-
-    function newChat() {
-      if (controller) controller.abort();
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      speaking = null;
-      speakingText = null;
-      streaming = false;
-      $('sendBtn').disabled = false;
-      history = [];
-      clearImg();
-      $('userPrompt').value = '';
-      $('chatBox').innerHTML = '';
-
-      const tpl = document.getElementById('welcomeTemplate');
+        const rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+        activeRecognition = rec; $('micBtn').textContent = '🔴'; beep(520, 0.12);
+        rec.onresult = e => { const t = e.results?.[0]?.[0]?.transcript; if (t) sendMessage(t); };
+        rec.onerror = e => { if (e.error !== 'aborted') toast('Voice error — try again.'); };
+          const tpl = document.getElementById('welcomeTemplate');
       if (tpl) {
         const w = document.createElement('div');
         w.id = 'welcomeScreen';
-        w.className = 'welcome-wrap msg-anim';
+        w.className = 'welcome msg-anim';
         w.innerHTML = tpl.innerHTML;
         $('chatBox').appendChild(w);
       }
@@ -586,21 +363,20 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
       const currentImg = imgData;
       const display = text || 'Analyze this photo for calories, protein, and how it fits my goals.';
 
-      const userRow = document.createElement('div');
-      userRow.className = 'user-row msg-anim';
-      const userBubble = document.createElement('div');
-      userBubble.className = 'user-bubble';
-      userBubble.textContent = display;
+      const uRow = document.createElement('div');
+      uRow.className = 'u-row msg-anim';
+      const uBub = document.createElement('div');
+      uBub.className = 'u-bub grad-btn';
+      uBub.textContent = display;
 
       if (currentImg) {
         const imgEl = document.createElement('img');
         imgEl.src = currentImg;
-        imgEl.className = 'user-img';
-        userBubble.appendChild(imgEl);
+        imgEl.className = 'u-img';
+        uBub.appendChild(imgEl);
       }
-      userRow.appendChild(userBubble);
-      $('chatBox').appendChild(userRow);
-
+      uRow.appendChild(uBub);
+      $('chatBox').appendChild(uRow);
       input.value = '';
       clearImg();
 
@@ -609,42 +385,34 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
       const userContent = currentImg
         ? [{ type: 'text', text: display }, { type: 'image_url', image_url: { url: currentImg } }]
         : display;
-
       const messages = [
         { role: 'system', content: systemPrompt },
         ...history.slice(-16),
         { role: 'user', content: userContent }
       ];
-
       history.push({ role: 'user', content: display });
 
-      const aiRow = document.createElement('div');
-      aiRow.className = 'ai-row msg-anim';
-
-      const avatar = document.createElement('div');
-      avatar.className = 'ai-avatar dbx-spin';
-      avatar.textContent = '✦';
-
-      const aiBody = document.createElement('div');
-      aiBody.className = 'ai-body';
-
+      const aRow = document.createElement('div');
+      aRow.className = 'a-row msg-anim';
+      const av = document.createElement('div');
+      av.className = 'a-av grad-btn dbx-spin';
+      av.textContent = '✦';
+      const aBody = document.createElement('div');
+      aBody.className = 'a-body glass';
       const el = document.createElement('div');
       el.className = 'cursor';
-      el.style.color = 'var(--dbx-muted)';
+      el.style.color = 'var(--muted)';
       el.textContent = 'Thinking...';
-
-      aiBody.appendChild(el);
-      aiRow.appendChild(avatar);
-      aiRow.appendChild(aiBody);
-      $('chatBox').appendChild(aiRow);
+      aBody.appendChild(el);
+      aRow.appendChild(av);
+      aRow.appendChild(aBody);
+      $('chatBox').appendChild(aRow);
       scrollDown();
 
       streaming = true;
       $('sendBtn').disabled = true;
       controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-
-      const isInApp = /Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent);
-      const useStream = !isInApp;
+      const useStream = !/Instagram|FBAN|FBAV|WhatsApp/i.test(navigator.userAgent);
 
       try {
         const res = await fetch(GROQ_API_URL, {
@@ -670,15 +438,13 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
         }
 
         let full = '';
-
         if (useStream && res.body && res.body.getReader) {
           const reader = res.body.getReader();
           const dec = new TextDecoder();
           let buf = '';
 
           const processChunk = (chunkBlock) => {
-            const lines = chunkBlock.split(/\r?\n/);
-            for (const rawLine of lines) {
+            for (const rawLine of chunkBlock.split(/\r?\n/)) {
               const line = rawLine.trim();
               if (!line.startsWith('data:')) continue;
               const payload = line.slice(5).trim();
@@ -686,7 +452,8 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
               let ev;
               try { ev = JSON.parse(payload); } catch { continue; }
               if (ev.error) throw new Error(ev.error.message || 'Stream error');
-              const delta = ev.choices?.[0]?.delta?.content;
+              const firstChoice = Array.isArray(ev.choices) ? ev.choices.at(0) : null;
+              const delta = firstChoice?.delta?.content;
               if (delta) {
                 full += delta;
                 el.style.color = '';
@@ -708,33 +475,30 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
           if (buf.trim()) processChunk(buf);
         } else {
           const data = await res.json();
-          full = data.choices?.[0]?.message?.content || '';
+          const firstChoice = Array.isArray(data.choices) ? data.choices.at(0) : null;
+          full = firstChoice?.message?.content || '';
           el.style.color = '';
         }
 
         if (!full.trim()) throw new Error('No reply came back — tap Send again.');
-
         el.classList.remove('cursor');
-        avatar.classList.remove('dbx-spin');
+        av.classList.remove('dbx-spin');
 
         const { main, followups } = formatReply(full);
-        const cleanText = full.split('FOLLOWUPS:')[0].trim();
+        const cleanText = full.split('FOLLOWUPS:').at(0).trim();
         history.push({ role: 'assistant', content: cleanText });
 
         el.innerHTML = main;
-        addFollowups(followups, aiBody);
-        makeActionRow(cleanText, aiBody);
+        addFollowups(followups, aBody);
+        makeActionRow(cleanText, aBody);
         beep(820, 0.14);
         scrollDown();
       } catch (e) {
-        if (e?.name === 'AbortError') {
-          aiRow.remove();
-          return;
-        }
-        if (history.length && history[history.length - 1].role === 'user') history.pop();
+        if (e?.name === 'AbortError') { aRow.remove(); return; }
+        if (history.length && history.at(-1).role === 'user') history.pop();
         el.classList.remove('cursor');
         el.style.color = '#fb7185';
-        avatar.classList.remove('dbx-spin');
+        av.classList.remove('dbx-spin');
         el.textContent = 'AI busy — tap Send again! (' + (e.message || 'error') + ')';
         toast('The coach is busy — give it a moment and send again.');
         beep(300, 0.2);
@@ -756,6 +520,4 @@ nd: none; border: none; color: #fb7185; font-weight: 800; cursor: pointer; }
   </script>
 </body>
 </html>
-
-
-
+    
